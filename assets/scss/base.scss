@@ -85,9 +85,16 @@ $container-padding-x: 1.5rem !default;
 // Base Reset & Mobile-First Foundation
 // ==========================================
 
-html, body {
+html {
   overflow-x: hidden;
   max-width: 100vw;
+  scroll-padding-top: var(--header-height, 96px);
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  padding-top: var(--header-height, 96px);
 }
 
 .container,
@@ -152,22 +159,26 @@ h6, .h6 {
 
 // Base Heading Typography with Nested Mobile-First Breakpoints
 h1, .h1 {
-  font-size: 2rem; // xs: 32px
+  font-size: 2.35rem; // xs: ~37.6px
+
+  @include media-up(sm) {
+    font-size: 2.75rem; // sm: 44px
+  }
 
   @include media-up(md) {
-    font-size: 2.5rem; // md: 40px
+    font-size: 3.25rem; // md: 52px
   }
 
   @include media-up(lg) {
-    font-size: 3rem; // lg: 48px
+    font-size: 3.75rem; // lg: 60px
   }
 
   @include media-up(xl) {
-    font-size: 3.5rem; // xl: 56px
+    font-size: 4.25rem; // xl: 68px
   }
 
   @include media-up(xxxl) {
-    font-size: 4rem; // xxxl: 64px
+    font-size: 4.75rem; // xxxl: 76px
   }
 }
 

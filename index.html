@@ -18,25 +18,27 @@
 </head>
 
 <body>
-    <!-- Top Information Bar -->
-    <div class="site-topbar">
-        <div class="container">
-            <div class="topbar-content">
-                <div class="topbar-left">
-                    <span class="topbar-item text-muted">Doha, Qatar · Supplying the GCC &amp; MENA</span>
-                    <a href="tel:+97450945064" class="topbar-item">+974 5094 5064</a>
-                    <a href="mailto:sales@domain.com" class="topbar-item">sales@[domain]</a>
-                </div>
-                <div class="topbar-right">
-                    <a href="#" class="topbar-item">Download catalogue (PDF)</a>
-                    <a href="#" class="topbar-item">Careers</a>
+    <!-- Fixed Top Site Header Wrapper -->
+    <div class="site-fixed-header fixed-top">
+        <!-- Top Information Bar -->
+        <div class="site-topbar">
+            <div class="container">
+                <div class="topbar-content">
+                    <div class="topbar-left">
+                        <span class="topbar-item text-muted">Doha, Qatar · Supplying the GCC &amp; MENA</span>
+                        <a href="tel:+97450945064" class="topbar-item">+974 5094 5064</a>
+                        <a href="mailto:sales@domain.com" class="topbar-item">sales@[domain]</a>
+                    </div>
+                    <div class="topbar-right">
+                        <a href="#" class="topbar-item">Download catalogue (PDF)</a>
+                        <a href="#" class="topbar-item">Careers</a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Main Header -->
-    <header class="site-header">
+        <!-- Main Header -->
+        <header class="site-header">
         <nav class="navbar navbar-expand-lg">
             <div class="container">
                 <!-- Brand Logo: JCB LIFT TECH -->
@@ -50,7 +52,7 @@
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                         <!-- Products Mega Menu Item -->
                         <li class="nav-item dropdown has-megamenu">
-                            <a class="nav-link highlight-link dropdown-toggle" href="#" id="megamenuDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <a class="nav-link highlight-link dropdown-toggle" href="products.html" id="megamenuDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 Products
                             </a>
                             <div class="dropdown-menu megamenu" aria-labelledby="megamenuDropdown">
@@ -219,10 +221,10 @@
                                     <div class="megamenu-bottom-strip">
                                         <div class="strip-left">
                                             <span>Looking for tailored equipment specs or fleet rentals?</span>
-                                            <a href="#consultation">Talk to an Equipment Engineer →</a>
+                                            <a href="request-a-quote.html">Talk to an Equipment Engineer →</a>
                                         </div>
                                         <div class="strip-right">
-                                            <a href="#download-catalogue">Download Fleet PDF (2026)</a>
+                                            <a href="products.html">View All Equipment</a>
                                             <a href="#warranty-service">Warranty &amp; On-Site Support</a>
                                         </div>
                                     </div>
@@ -230,19 +232,16 @@
                             </div>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Industries</a>
+                            <a class="nav-link" href="#industries">Industries</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Projects</a>
+                            <a class="nav-link" href="#product-range">Projects</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Knowledge Base</a>
+                            <a class="nav-link" href="#">Become a Distributor</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Contact</a>
+                            <a class="nav-link" href="request-a-quote.html">Contact</a>
                         </li>
                     </ul>
                 </div>
@@ -258,17 +257,13 @@
                     </button>
 
                     <!-- Quote List Button -->
-                    <a href="#" class="quote-list-btn" aria-label="Quote list">
+                    <a href="#quoteListOffcanvas" class="quote-list-btn" data-bs-toggle="offcanvas" data-bs-target="#quoteListOffcanvas" role="button" aria-controls="quoteListOffcanvas" aria-label="Open quote list">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
                             <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
                         </svg>
-                        <span>Quote list (0)</span>
-                    </a>
-
-                    <!-- Request a Quote Button -->
-                    <a href="#quote" class="btn-request-quote">
-                        Request a Quote
+                        <span class="quote-btn-label">Quote list</span>
+                        <span class="quote-btn-count">(<span id="headerQuoteCount">0</span>)</span>
                     </a>
 
                     <!-- Mobile Menu Toggler Button -->
@@ -282,14 +277,14 @@
         <!-- Slide-down Search Bar (Below Header) -->
         <div class="header-search-overlay" id="headerSearchOverlay">
             <div class="container">
-                <form class="search-form d-flex align-items-center" role="search" action="#" method="get">
+                <form class="search-form d-flex align-items-center" role="search" action="products.html" method="get">
                     <span class="search-icon-prefix">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
                     </span>
-                    <input type="search" class="form-control search-input" id="headerSearchInput" placeholder="Search equipment, models, parts, or documents..." autocomplete="off">
+                    <input type="search" name="q" class="form-control search-input" id="headerSearchInput" placeholder="Search equipment, models, parts, or documents..." autocomplete="off">
                     <button type="submit" class="btn search-submit-btn">Search</button>
                     <button type="button" class="search-close-btn" id="headerSearchClose" aria-label="Close search">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -300,14 +295,22 @@
                 </form>
             </div>
         </div>
-    </header>
+        </header>
+    </div>
 
-    <!-- JCB Hero Equipment Banner -->
+    <!-- JCB Full-Width Video Hero Banner -->
     <section class="hero-jcb-banner">
-        <div class="container">
-            <div class="row align-items-center g-4 g-lg-5">
-                <!-- Left Content Column -->
-                <div class="col-12 col-lg-7">
+        <!-- Full-Width Background Video -->
+        <div class="hero-video-bg" aria-hidden="true">
+            <video class="hero-bg-video" autoplay muted loop playsinline poster="assets/images/Main-cover.png">
+                <source src="assets/videos/hero-banner.mp4" type="video/mp4">
+            </video>
+            <div class="hero-video-overlay"></div>
+        </div>
+
+        <div class="container hero-content-container">
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-9 col-xl-8">
                     <!-- Category Subtitle -->
                     <div class="hero-subtitle">
                         <span>LIFTING GEAR</span>
@@ -331,7 +334,7 @@
 
                     <!-- CTA Buttons -->
                     <div class="hero-cta-group">
-                        <a href="#quote" class="btn btn-jcb-primary">
+                        <a href="request-a-quote.html" class="btn btn-jcb-primary">
                             <span>REQUEST A QUOTE</span>
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -344,28 +347,6 @@
                             </svg>
                             <span>Speak to a specialist</span>
                         </a>
-                    </div>
-
-                    <!-- Integrated Quick Search -->
-                    <div class="hero-quick-search">
-                        <form class="quick-search-form" action="#" method="get">
-                            <input type="text" class="quick-search-input" placeholder="Search by product, model or capacity — e.g. CHB2T, 5 t beam cl..." autocomplete="off">
-                            <button type="submit" class="quick-search-btn" aria-label="Search">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                </svg>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Right Equipment Showcase Column -->
-                <div class="col-12 col-lg-5">
-                    <div class="hero-showcase-wrapper">
-                        <div class="showcase-frame">
-                            <img src="assets/images/Main-cover.png" alt="JCB Lifting &amp; Rigging Equipment Showcase" class="equipment-img">
-                        </div>
                     </div>
                 </div>
             </div>
@@ -406,7 +387,7 @@
                     <h2 class="h1 section-title" id="productRangeHeading">EQUIPMENT FOR EVERY LIFT</h2>
                 </div>
                 <div class="col-12 col-md-4 text-md-end">
-                    <a href="#catalogue" class="btn-browse-catalogue">
+                    <a href="products.html" class="btn-browse-catalogue">
                         <span>Browse full catalogue</span>
                         <span aria-hidden="true">&rarr;</span>
                     </a>
@@ -417,7 +398,7 @@
             <div class="row g-3 g-lg-4">
                 <!-- Card 1: Hoisting Equipment -->
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <a href="#hoisting-equipment" class="product-range-card">
+                    <a href="products.html?category=hoisting" class="product-range-card">
                         <div class="card-img-wrap">
                             <img src="assets/images/img1.jpeg" alt="Hoisting Equipment" class="card-img" loading="lazy">
                         </div>
@@ -431,7 +412,7 @@
 
                 <!-- Card 2: Slings -->
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <a href="#slings" class="product-range-card">
+                    <a href="products.html?category=slings" class="product-range-card">
                         <div class="card-img-wrap">
                             <img src="assets/images/img2.jpeg" alt="Slings" class="card-img" loading="lazy">
                         </div>
@@ -445,7 +426,7 @@
 
                 <!-- Card 3: Clamps -->
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <a href="#clamps" class="product-range-card">
+                    <a href="products.html?category=clamps" class="product-range-card">
                         <div class="card-img-wrap">
                             <img src="assets/images/img3.jpeg" alt="Clamps" class="card-img" loading="lazy">
                         </div>
@@ -459,7 +440,7 @@
 
                 <!-- Card 4: Grade 80 Chain & Fittings -->
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <a href="#chain-fittings" class="product-range-card">
+                    <a href="products.html?category=chain-fittings" class="product-range-card">
                         <div class="card-img-wrap">
                             <img src="assets/images/img4.jpeg" alt="Grade 80 Chain and Fittings" class="card-img" loading="lazy">
                         </div>
@@ -521,7 +502,7 @@
                                     <button type="button" class="btn-add-quote" data-product="CHB Series Chain Block">
                                         <span>+ Add to quote</span>
                                     </button>
-                                    <a href="#chb-chain-block" class="btn-quick-view" aria-label="View Chain Block specifications">
+                                    <a href="product-detail.html?id=chb-chain-block" class="btn-quick-view" aria-label="View Chain Block specifications">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                             <line x1="5" y1="12" x2="19" y2="12"></line>
                                              <polyline points="12 5 19 12 12 19"></polyline>
@@ -549,7 +530,7 @@
                                     <button type="button" class="btn-add-quote" data-product="Electric Chain Block">
                                         <span>+ Add to quote</span>
                                     </button>
-                                    <a href="#electric-chain-block" class="btn-quick-view" aria-label="View Electric Chain Block specifications">
+                                    <a href="product-detail.html?id=electric-chain-block" class="btn-quick-view" aria-label="View Electric Chain Block specifications">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                             <line x1="5" y1="12" x2="19" y2="12"></line>
                                             <polyline points="12 5 19 12 12 19"></polyline>
@@ -577,7 +558,7 @@
                                     <button type="button" class="btn-add-quote" data-product="JLBH Series Lever Block">
                                         <span>+ Add to quote</span>
                                     </button>
-                                    <a href="#jlbh-lever-block" class="btn-quick-view" aria-label="View Lever Block specifications">
+                                    <a href="product-detail.html?id=jlbh-lever-block" class="btn-quick-view" aria-label="View Lever Block specifications">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                             <line x1="5" y1="12" x2="19" y2="12"></line>
                                             <polyline points="12 5 19 12 12 19"></polyline>
@@ -605,7 +586,7 @@
                                     <button type="button" class="btn-add-quote" data-product="Polyester Webbing Sling">
                                         <span>+ Add to quote</span>
                                     </button>
-                                    <a href="#polyester-webbing-sling" class="btn-quick-view" aria-label="View Polyester Webbing Sling specifications">
+                                    <a href="product-detail.html?id=polyester-webbing-sling" class="btn-quick-view" aria-label="View Polyester Webbing Sling specifications">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                             <line x1="5" y1="12" x2="19" y2="12"></line>
                                             <polyline points="12 5 19 12 12 19"></polyline>
@@ -633,7 +614,7 @@
                                     <button type="button" class="btn-add-quote" data-product="CZ Series Plate Clamp">
                                         <span>+ Add to quote</span>
                                     </button>
-                                    <a href="#plate-clamp" class="btn-quick-view" aria-label="View Plate Clamp specifications">
+                                    <a href="product-detail.html?id=cz-plate-clamp" class="btn-quick-view" aria-label="View Plate Clamp specifications">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                             <line x1="5" y1="12" x2="19" y2="12"></line>
                                             <polyline points="12 5 19 12 12 19"></polyline>
@@ -661,7 +642,7 @@
                                     <button type="button" class="btn-add-quote" data-product="Grade 80 Master Link">
                                         <span>+ Add to quote</span>
                                     </button>
-                                    <a href="#master-link" class="btn-quick-view" aria-label="View Master Link specifications">
+                                    <a href="product-detail.html?id=g80-master-link" class="btn-quick-view" aria-label="View Master Link specifications">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                             <line x1="5" y1="12" x2="19" y2="12"></line>
                                             <polyline points="12 5 19 12 12 19"></polyline>
@@ -755,7 +736,7 @@
     <!-- ==========================================
          04 Why JCB Lift Tech Section
          ========================================== -->
-    <section class="why-jcb-section">
+    <section class="why-jcb-section" id="why-jcb">
         <div class="container">
             <div class="row align-items-center">
                 <!-- Left Column: Visual Showcase -->
@@ -936,11 +917,11 @@
                 <div class="col-6 col-md-6 col-lg-3 footer-col">
                     <h4 class="footer-col-title">Products</h4>
                     <ul class="footer-nav-list">
-                        <li class="footer-nav-item"><a href="#hoisting" class="footer-nav-link">Hoisting Equipment</a></li>
-                        <li class="footer-nav-item"><a href="#slings" class="footer-nav-link">Slings</a></li>
-                        <li class="footer-nav-item"><a href="#clamps" class="footer-nav-link">Clamps</a></li>
-                        <li class="footer-nav-item"><a href="#grade-80" class="footer-nav-link">Grade 80 Chain &amp; Fittings</a></li>
-                        <li class="footer-nav-item"><a href="#work-at-height" class="footer-nav-link">Work at Height</a></li>
+                        <li class="footer-nav-item"><a href="products.html?category=hoisting" class="footer-nav-link">Hoisting Equipment</a></li>
+                        <li class="footer-nav-item"><a href="products.html?category=slings" class="footer-nav-link">Slings</a></li>
+                        <li class="footer-nav-item"><a href="products.html?category=clamps" class="footer-nav-link">Clamps</a></li>
+                        <li class="footer-nav-item"><a href="products.html?category=chain-fittings" class="footer-nav-link">Grade 80 Chain &amp; Fittings</a></li>
+                        <li class="footer-nav-item"><a href="products.html" class="footer-nav-link">All Equipment</a></li>
                     </ul>
                 </div>
 
@@ -964,7 +945,7 @@
                         <li class="footer-contact-item"><a href="tel:+97450945064">+974 5094 5064</a></li>
                         <li class="footer-contact-item"><a href="mailto:sales@[domain]">sales@[domain]</a></li>
                         <li class="footer-contact-item">
-                            <a href="#quote-section" class="footer-quote-link">
+                            <a href="request-a-quote.html" class="footer-quote-link">
                                 <span>Request a quote</span>
                                 <span class="arrow" aria-hidden="true">&rarr;</span>
                             </a>
@@ -990,6 +971,44 @@
             </div>
         </div>
     </footer>
+
+    <!-- Quote List Offcanvas (Right Side) -->
+    <div class="offcanvas offcanvas-end jcb-quote-offcanvas" tabindex="-1" id="quoteListOffcanvas" aria-labelledby="quoteListOffcanvasLabel">
+        <div class="offcanvas-header">
+            <div class="offcanvas-title-wrap">
+                <span class="offcanvas-eyebrow">JCB LIFT TECH</span>
+                <h5 class="offcanvas-title" id="quoteListOffcanvasLabel">
+                    Quote List <span class="quote-count-pill" id="offcanvasQuoteCount">0</span>
+                </h5>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="quote-empty-state" id="quoteEmptyState">
+                <div class="empty-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    </svg>
+                </div>
+                <h6 class="empty-title">Your quote list is empty</h6>
+                <p class="empty-desc">Browse our lifting equipment and click <strong>+ Add to quote</strong> to build your enquiry list.</p>
+            </div>
+            <ul class="quote-items-list d-none" id="quoteItemsList"></ul>
+        </div>
+        <div class="offcanvas-footer">
+            <div class="offcanvas-footer-actions">
+                <button type="button" class="btn btn-quote-clear" id="clearQuoteListBtn" disabled>Clear All</button>
+                <a href="request-a-quote.html" class="btn btn-quote-proceed" id="proceedQuoteBtn">
+                    <span>Request Quote</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- Bootstrap JS Bundle (Local reliable vendor asset) -->
     <script src="assets/js/bootstrap.bundle.min.js"></script>
@@ -1119,6 +1138,121 @@
                 }
             }
         });
+
+        // Quote List Right Offcanvas State & Actions
+        (function initQuoteOffcanvas() {
+            const offcanvasEl = document.getElementById('quoteListOffcanvas');
+            const itemsListEl = document.getElementById('quoteItemsList');
+            const emptyStateEl = document.getElementById('quoteEmptyState');
+            const headerCountEl = document.getElementById('headerQuoteCount');
+            const offcanvasCountEl = document.getElementById('offcanvasQuoteCount');
+            const clearBtn = document.getElementById('clearQuoteListBtn');
+            const proceedBtn = document.getElementById('proceedQuoteBtn');
+            const quoteDetailsTextarea = document.getElementById('quoteLiftDetails');
+
+            if (!offcanvasEl || !itemsListEl) return;
+
+            let quoteItems = [];
+            try {
+                const saved = localStorage.getItem('jcbQuoteItems') || sessionStorage.getItem('jcbQuoteItems');
+                if (saved) quoteItems = JSON.parse(saved);
+            } catch (e) {}
+
+            function saveAndRender() {
+                try {
+                    const serialized = JSON.stringify(quoteItems);
+                    localStorage.setItem('jcbQuoteItems', serialized);
+                    sessionStorage.setItem('jcbQuoteItems', serialized);
+                } catch (e) {}
+
+                const totalQty = quoteItems.reduce((sum, item) => sum + item.qty, 0);
+                if (headerCountEl) headerCountEl.textContent = totalQty;
+                if (offcanvasCountEl) offcanvasCountEl.textContent = totalQty;
+                if (clearBtn) clearBtn.disabled = quoteItems.length === 0;
+
+                if (quoteItems.length === 0) {
+                    emptyStateEl.classList.remove('d-none');
+                    itemsListEl.classList.add('d-none');
+                    itemsListEl.innerHTML = '';
+                } else {
+                    emptyStateEl.classList.add('d-none');
+                    itemsListEl.classList.remove('d-none');
+                    itemsListEl.innerHTML = quoteItems.map((item, idx) => `
+                        <li class="quote-item-row" data-index="${idx}">
+                            <div class="quote-item-info">
+                                <h6 class="quote-item-name"></h6>
+                                <span class="quote-item-meta">Proof-load tested &middot; Certified</span>
+                            </div>
+                            <div class="quote-item-controls">
+                                <button type="button" class="btn-qty" data-action="dec" aria-label="Decrease quantity">&minus;</button>
+                                <span class="qty-val">${item.qty}</span>
+                                <button type="button" class="btn-qty" data-action="inc" aria-label="Increase quantity">+</button>
+                                <button type="button" class="btn-remove-item" data-action="remove" aria-label="Remove item">&times;</button>
+                            </div>
+                        </li>
+                    `).join('');
+
+                    itemsListEl.querySelectorAll('.quote-item-name').forEach((el, idx) => {
+                        el.textContent = quoteItems[idx].name;
+                    });
+                }
+            }
+
+            document.querySelectorAll('.btn-add-quote').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const productName = btn.getAttribute('data-product');
+                    if (!productName) return;
+
+                    const existing = quoteItems.find((item) => item.name === productName);
+                    if (existing) {
+                        existing.qty += 1;
+                    } else {
+                        quoteItems.push({ name: productName, qty: 1 });
+                    }
+                    saveAndRender();
+
+                    if (window.bootstrap && bootstrap.Offcanvas) {
+                        bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl).show();
+                    }
+                });
+            });
+
+            itemsListEl.addEventListener('click', (e) => {
+                const actionBtn = e.target.closest('[data-action]');
+                if (!actionBtn) return;
+                const row = actionBtn.closest('.quote-item-row');
+                if (!row) return;
+
+                const idx = parseInt(row.getAttribute('data-index'), 10);
+                const action = actionBtn.getAttribute('data-action');
+                if (Number.isNaN(idx) || !quoteItems[idx]) return;
+
+                if (action === 'inc') {
+                    quoteItems[idx].qty += 1;
+                } else if (action === 'dec') {
+                    quoteItems[idx].qty -= 1;
+                    if (quoteItems[idx].qty <= 0) quoteItems.splice(idx, 1);
+                } else if (action === 'remove') {
+                    quoteItems.splice(idx, 1);
+                }
+                saveAndRender();
+            });
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    quoteItems = [];
+                    saveAndRender();
+                });
+            }
+
+            if (proceedBtn) {
+                proceedBtn.addEventListener('click', () => {
+                    saveAndRender();
+                });
+            }
+
+            saveAndRender();
+        })();
     </script>
 </body>
 

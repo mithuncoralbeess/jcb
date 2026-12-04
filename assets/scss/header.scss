@@ -15,6 +15,18 @@ $jcb-yellow: #f4b01c !default;
 $jcb-yellow-hover: #d99b13 !default;
 
 // ==========================================
+// Fixed Header Wrapper
+// ==========================================
+.site-fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1030;
+}
+
+// ==========================================
 // Top Information Bar
 // ==========================================
 .site-topbar {
@@ -122,6 +134,8 @@ $jcb-yellow-hover: #d99b13 !default;
     width: 100%;
     flex-basis: 100%;
     padding-top: 0.75rem;
+    max-height: calc(100vh - var(--header-height, 96px));
+    overflow-y: auto;
 
     @include media-up(lg) {
       order: 2;
@@ -132,6 +146,8 @@ $jcb-yellow-hover: #d99b13 !default;
       flex-grow: 1;
       margin: 0 1rem;
       padding-top: 0;
+      max-height: none;
+      overflow-y: visible;
     }
 
     @include media-up(xl) {
@@ -343,7 +359,7 @@ $jcb-yellow-hover: #d99b13 !default;
       transition: all 0.2s ease;
       flex-shrink: 0;
 
-      span {
+      .quote-btn-label {
         display: none;
 
         @include media-up(sm) {
@@ -376,44 +392,6 @@ $jcb-yellow-hover: #d99b13 !default;
         svg {
           color: $jcb-yellow;
         }
-      }
-    }
-
-    // Request a Quote Solid Yellow Button
-    .btn-request-quote {
-      height: 34px;
-      background-color: $jcb-yellow;
-      color: #000000;
-      border: none;
-      border-radius: 2px;
-      padding: 0 0.65rem;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background-color 0.15s ease;
-      flex-shrink: 0;
-
-      @include media-up(sm) {
-        height: 36px;
-        padding: 0 0.85rem;
-        font-size: 0.72rem;
-      }
-
-      @include media-up(xl) {
-        height: 38px;
-        padding: 0 1.15rem;
-        font-size: 0.75rem;
-      }
-
-      &:hover {
-        background-color: $jcb-yellow-hover;
-        color: #000000;
       }
     }
 
@@ -529,6 +507,279 @@ $jcb-yellow-hover: #d99b13 !default;
         &:hover {
           color: #ffffff;
           background-color: #262626;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// Quote List Right Offcanvas (JCB Theme)
+// ==========================================
+.jcb-quote-offcanvas {
+  background-color: #121212;
+  color: #ffffff;
+  border-left: 1px solid #242424;
+  width: 100% !important;
+  max-width: 420px;
+
+  .offcanvas-header {
+    border-bottom: 1px solid #222222;
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    .offcanvas-title-wrap {
+      .offcanvas-eyebrow {
+        display: block;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: $jcb-yellow;
+        margin-bottom: 0.25rem;
+      }
+
+      .offcanvas-title {
+        font-family: "Oswald", "Poppins", sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+
+        .quote-count-pill {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 24px;
+          height: 22px;
+          padding: 0 0.45rem;
+          border-radius: 2px;
+          background-color: $jcb-yellow;
+          color: #000000;
+          font-family: "Poppins", sans-serif;
+          font-size: 0.75rem;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .btn-close {
+      margin-top: 0.15rem;
+      opacity: 0.75;
+      transition: opacity 0.15s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  .offcanvas-body {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .quote-empty-state {
+    margin: auto 0;
+    text-align: center;
+    padding: 2rem 1rem;
+
+    .empty-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #1a1a1a;
+      border: 1px solid #262626;
+      color: $jcb-yellow;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .empty-title {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .empty-desc {
+      font-size: 0.8125rem;
+      color: #8c8c8c;
+      line-height: 1.6;
+      margin: 0;
+
+      strong {
+        color: #d4d4d4;
+      }
+    }
+  }
+
+  .quote-items-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .quote-item-row {
+      background-color: #181818;
+      border: 1px solid #262626;
+      border-radius: 2px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+
+      .quote-item-info {
+        min-width: 0;
+        flex: 1;
+
+        .quote-item-name {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #ffffff;
+          margin: 0 0 0.2rem 0;
+          line-height: 1.3;
+        }
+
+        .quote-item-meta {
+          font-size: 0.75rem;
+          color: #8c8c8c;
+        }
+      }
+
+      .quote-item-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-shrink: 0;
+
+        .btn-qty {
+          width: 26px;
+          height: 26px;
+          border: 1px solid #303030;
+          background-color: #202020;
+          color: #ffffff;
+          border-radius: 2px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.875rem;
+          line-height: 1;
+          cursor: pointer;
+          padding: 0;
+          transition: border-color 0.15s ease, color 0.15s ease;
+
+          &:hover {
+            border-color: $jcb-yellow;
+            color: $jcb-yellow;
+          }
+        }
+
+        .qty-val {
+          min-width: 22px;
+          text-align: center;
+          font-size: 0.8125rem;
+          font-weight: 600;
+          color: #ffffff;
+        }
+
+        .btn-remove-item {
+          width: 26px;
+          height: 26px;
+          margin-left: 0.25rem;
+          border: 1px solid transparent;
+          background: transparent;
+          color: #777777;
+          border-radius: 2px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1rem;
+          line-height: 1;
+          cursor: pointer;
+          padding: 0;
+          transition: color 0.15s ease, background-color 0.15s ease;
+
+          &:hover {
+            color: #ef4444;
+            background-color: rgba(239, 68, 68, 0.1);
+          }
+        }
+      }
+    }
+  }
+
+  .offcanvas-footer {
+    border-top: 1px solid #222222;
+    padding: 1.15rem 1.35rem;
+    background-color: #0e0e0e;
+
+    .offcanvas-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+
+      .btn-quote-clear {
+        height: 42px;
+        border: 1px solid #2e2e2e;
+        background: transparent;
+        color: #cccccc;
+        border-radius: 2px;
+        padding: 0 1rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        transition: all 0.15s ease;
+
+        &:hover:not(:disabled) {
+          border-color: #ffffff;
+          color: #ffffff;
+        }
+
+        &:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
+      }
+
+      .btn-quote-proceed {
+        flex: 1;
+        height: 42px;
+        background-color: $jcb-yellow;
+        color: #000000;
+        border: none;
+        border-radius: 2px;
+        padding: 0 1.25rem;
+        font-family: "Oswald", "Poppins", sans-serif;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+          background-color: $jcb-yellow-hover;
+          color: #000000;
         }
       }
     }
