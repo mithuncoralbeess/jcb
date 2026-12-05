@@ -27,8 +27,8 @@ $hero-yellow-hover: #d99b13 !default;
   }
 
   @include media-up(lg) {
-    min-height: calc(100vh - var(--header-height, 96px));
-    min-height: calc(100dvh - var(--header-height, 96px));
+    min-height: calc(100vh - var(--header-height, 64px));
+    min-height: calc(100dvh - var(--header-height, 64px));
     max-height: 820px;
   }
 
@@ -58,7 +58,7 @@ $hero-yellow-hover: #d99b13 !default;
   }
 
   // ----------------------------------------
-  // Full-Width Background Video Layer
+  // Full-Width Background Media Layer
   // ----------------------------------------
   .hero-video-bg {
     position: absolute;
@@ -67,7 +67,7 @@ $hero-yellow-hover: #d99b13 !default;
     height: 100%;
     z-index: 0;
     overflow: hidden;
-    background: $hero-bg url("../images/Main-cover.png") center center / cover no-repeat;
+    background: $hero-bg url("../images/JCB Lift-Tech-Banner.png") center center / cover no-repeat;
 
     .hero-bg-video {
       position: absolute;
@@ -89,17 +89,17 @@ $hero-yellow-hover: #d99b13 !default;
       z-index: 1;
       background: linear-gradient(
         180deg,
-        rgba(12, 12, 12, 0.84) 0%,
-        rgba(12, 12, 12, 0.72) 55%,
-        rgba(12, 12, 12, 0.88) 100%
+        rgba(12, 12, 12, 0.78) 0%,
+        rgba(12, 12, 12, 0.65) 55%,
+        rgba(12, 12, 12, 0.82) 100%
       );
 
       @include media-up(lg) {
         background: linear-gradient(
           90deg,
-          rgba(12, 12, 12, 0.92) 0%,
-          rgba(12, 12, 12, 0.78) 48%,
-          rgba(12, 12, 12, 0.42) 100%
+          rgba(12, 12, 12, 0.86) 0%,
+          rgba(12, 12, 12, 0.62) 45%,
+          rgba(12, 12, 12, 0.22) 100%
         );
       }
     }
@@ -910,180 +910,191 @@ $hero-yellow-hover: #d99b13 !default;
       display: flex;
     }
   }
+}
 
-  // Equipment Card
-  .equipment-quote-card {
-    background-color: #ffffff;
-    border: 1px solid #e8e8e8;
-    border-radius: 2px;
-    overflow: hidden;
+// Reusable Equipment Quote Card (Home Carousel & Products Page)
+.equipment-quote-card {
+  background-color: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 2px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    border-color: #d0d0d0;
+
+    .equipment-img {
+      transform: scale(1.04);
+    }
+  }
+
+  .equipment-img-box {
+    display: block;
     width: 100%;
-    height: 100%;
+    position: relative;
+    background-color: #f4f4f4;
+    overflow: hidden;
+    aspect-ratio: 226 / 229;
+
+    .equipment-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1);
+    }
+  }
+
+  .equipment-body {
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    flex: 1;
 
-    &:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-      border-color: #d0d0d0;
-
-      .equipment-img {
-        transform: scale(1.04);
-      }
+    @include media-up(xl) {
+      padding: 1.35rem;
     }
 
-    .equipment-img-box {
-      width: 100%;
-      position: relative;
-      background-color: #f4f4f4;
-      overflow: hidden;
-      aspect-ratio: 226 / 229;
-
-      .equipment-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-        display: block;
-        transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1);
-      }
-    }
-
-    .equipment-body {
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
+    .equipment-series {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #888888;
+      margin-bottom: 0.35rem;
+      display: block;
 
       @include media-up(xl) {
-        padding: 1.35rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    .equipment-name {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.4px;
+      color: #111111;
+      margin-bottom: 0.75rem;
+      text-transform: capitalize;
+
+      @include media-up(md) {
+        font-size: 1.35rem;
       }
 
-      .equipment-series {
+      @include media-up(xl) {
+        font-size: 1.45rem;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+          color: #b8860b;
+        }
+      }
+    }
+
+    .equipment-spec-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+
+      .spec-badge {
         font-family: "Poppins", sans-serif;
         font-size: 0.6875rem;
-        font-weight: 600;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        color: #888888;
-        margin-bottom: 0.35rem;
-        display: block;
-
-        @include media-up(xl) {
-          font-size: 0.75rem;
-        }
-      }
-
-      .equipment-name {
-        font-family: "Oswald", "Poppins", sans-serif;
-        font-size: 1.25rem;
         font-weight: 700;
-        line-height: 1.2;
-        letter-spacing: 0.4px;
-        color: #111111;
-        margin-bottom: 0.75rem;
-        text-transform: capitalize;
+        line-height: 1;
+        padding: 0.35rem 0.55rem;
+        border-radius: 2px;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
 
-        @include media-up(md) {
-          font-size: 1.35rem;
+        &.badge-dark {
+          background-color: #161616;
+          color: #f4b01c;
         }
+
+        &.badge-light {
+          background-color: #f0f0f0;
+          color: #444444;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .equipment-action-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .btn-add-quote {
+        flex: 1;
+        height: 40px;
+        background-color: #161616;
+        color: #ffffff;
+        border: none;
+        border-radius: 2px;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
 
         @include media-up(xl) {
-          font-size: 1.45rem;
+          height: 42px;
+          font-size: 0.8125rem;
+        }
+
+        &:hover {
+          background-color: #f4b01c;
+          color: #000000;
         }
       }
 
-      .equipment-spec-badges {
-        display: flex;
+      .btn-quick-view {
+        width: 40px;
+        height: 40px;
+        background-color: transparent;
+        border: 1px solid #dcdcdc;
+        border-radius: 2px;
+        color: #111111;
+        display: inline-flex;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-        margin-bottom: 1.25rem;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.15s ease;
 
-        .spec-badge {
-          font-family: "Poppins", sans-serif;
-          font-size: 0.6875rem;
-          font-weight: 700;
-          line-height: 1;
-          padding: 0.35rem 0.55rem;
-          border-radius: 2px;
-          display: inline-flex;
-          align-items: center;
-          white-space: nowrap;
-
-          &.badge-dark {
-            background-color: #161616;
-            color: #f4b01c;
-          }
-
-          &.badge-light {
-            background-color: #f0f0f0;
-            color: #444444;
-            font-weight: 600;
-          }
-        }
-      }
-
-      .equipment-action-row {
-        margin-top: auto;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-
-        .btn-add-quote {
-          flex: 1;
-          height: 40px;
-          background-color: #161616;
-          color: #ffffff;
-          border: none;
-          border-radius: 2px;
-          font-family: "Poppins", sans-serif;
-          font-size: 0.75rem;
-          font-weight: 700;
-          letter-spacing: 0.6px;
-          text-transform: uppercase;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0.35rem;
-          text-decoration: none;
-          transition: background-color 0.15s ease, color 0.15s ease;
-
-          @include media-up(xl) {
-            height: 42px;
-            font-size: 0.8125rem;
-          }
-
-          &:hover {
-            background-color: #f4b01c;
-            color: #000000;
-          }
+        @include media-up(xl) {
+          width: 42px;
+          height: 42px;
         }
 
-        .btn-quick-view {
-          width: 40px;
-          height: 40px;
-          background-color: transparent;
-          border: 1px solid #dcdcdc;
-          border-radius: 2px;
-          color: #111111;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          text-decoration: none;
-          transition: all 0.15s ease;
-
-          @include media-up(xl) {
-            width: 42px;
-            height: 42px;
-          }
-
-          &:hover {
-            border-color: #111111;
-            background-color: #f8f8f8;
-            color: #000000;
-          }
+        &:hover {
+          border-color: #111111;
+          background-color: #f8f8f8;
+          color: #000000;
         }
       }
     }
@@ -2054,7 +2065,7 @@ $hero-yellow-hover: #d99b13 !default;
       text-decoration: none;
 
       .brand-jcb-logo {
-        height: 28px;
+        height: 50px;
         width: auto;
         border-radius: 2px;
         display: inline-block;
@@ -2062,7 +2073,7 @@ $hero-yellow-hover: #d99b13 !default;
         flex-shrink: 0;
 
         @include media-up(md) {
-          height: 32px;
+          height: 58px;
         }
       }
 

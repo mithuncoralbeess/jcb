@@ -71,12 +71,16 @@ $megamenu-card-bg: #1a1a1a !default;
     text-transform: uppercase;
     letter-spacing: 0.6px;
     color: $megamenu-yellow;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
     border-bottom: 1px solid #242424;
     display: flex;
     align-items: center;
     gap: 0.5rem;
+
+    &.megamenu-category-title--spaced {
+      margin-top: 1.35rem;
+    }
 
     svg {
       color: $megamenu-yellow;
@@ -90,8 +94,22 @@ $megamenu-card-bg: #1a1a1a !default;
     padding: 0;
     margin: 0;
 
+    &.megamenu-list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem 1.25rem;
+
+      @include media-up(sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      li {
+        margin-bottom: 0;
+      }
+    }
+
     li {
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
 
       &:last-child {
         margin-bottom: 0;

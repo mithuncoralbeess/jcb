@@ -5,7 +5,7 @@
 html {
   overflow-x: hidden;
   max-width: 100vw;
-  scroll-padding-top: var(--header-height, 96px);
+  scroll-padding-top: var(--header-height, 64px);
 }
 
 body {
@@ -151,7 +151,7 @@ h6, .h6 { font-size: 1rem; }
 body {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   margin: 0;
-  padding: var(--header-height, 96px) 0 0 0;
+  padding: var(--header-height, 64px) 0 0 0;
   color: #222222;
   background-color: #0b0f19;
 }
@@ -166,85 +166,6 @@ body {
   right: 0;
   width: 100%;
   z-index: 1030;
-}
-
-/* ==========================================
-   Top Information Bar
-   ========================================== */
-.site-topbar {
-  background-color: #0a0a0a;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 6px 0;
-  font-size: 0.75rem;
-  color: #8c8c8c;
-}
-
-.site-topbar .topbar-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-@media (min-width: 768px) {
-  .site-topbar .topbar-content {
-    justify-content: space-between;
-  }
-}
-
-.site-topbar .topbar-left {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-@media (min-width: 576px) {
-  .site-topbar .topbar-left {
-    gap: 1.25rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .site-topbar .topbar-left {
-    justify-content: flex-start;
-    gap: 1.5rem;
-  }
-}
-
-.site-topbar .topbar-right {
-  display: none;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .site-topbar .topbar-right {
-    display: flex;
-  }
-}
-
-.site-topbar .topbar-item {
-  display: inline-flex;
-  align-items: center;
-  color: #8c8c8c;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.site-topbar .topbar-item:hover {
-  color: #ffffff;
-}
-
-.site-topbar .topbar-item.text-muted {
-  color: #8c8c8c !important;
-}
-
-.site-topbar .topbar-sep {
-  color: rgba(255, 255, 255, 0.18);
-  margin: 0 0.2rem;
 }
 
 /* ==========================================
@@ -288,7 +209,7 @@ body {
   width: 100%;
   flex-basis: 100%;
   padding-top: 0.75rem;
-  max-height: calc(100vh - var(--header-height, 96px));
+  max-height: calc(100vh - var(--header-height, 64px));
   overflow-y: auto;
 }
 
@@ -345,7 +266,7 @@ body {
 }
 
 .site-header .navbar-brand .brand-jcb-logo {
-  height: 26px;
+  height: 40px;
   width: auto;
   border-radius: 2px;
   display: inline-block;
@@ -355,13 +276,13 @@ body {
 
 @media (min-width: 576px) {
   .site-header .navbar-brand .brand-jcb-logo {
-    height: 28px;
+    height: 46px;
   }
 }
 
 @media (min-width: 768px) {
   .site-header .navbar-brand .brand-jcb-logo {
-    height: 32px;
+    height: 52px;
   }
 }
 
@@ -1024,12 +945,16 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: #f4b01c;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
   border-bottom: 1px solid #242424;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.megamenu .megamenu-category-title.megamenu-category-title--spaced {
+  margin-top: 1.35rem;
 }
 
 .megamenu .megamenu-category-title svg {
@@ -1043,8 +968,24 @@ body {
   margin: 0;
 }
 
+.megamenu .megamenu-list.megamenu-list-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem 1.25rem;
+}
+
+@media (min-width: 576px) {
+  .megamenu .megamenu-list.megamenu-list-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.megamenu .megamenu-list.megamenu-list-grid li {
+  margin-bottom: 0;
+}
+
 .megamenu .megamenu-list li {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .megamenu .megamenu-list li:last-child {
@@ -1243,7 +1184,7 @@ body {
    ========================================== */
 
 :root {
-  --header-height: 96px;
+  --header-height: 64px;
 }
 
 /* ==========================================
@@ -1278,8 +1219,8 @@ body {
 
 @media (min-width: 992px) {
   .hero-jcb-banner {
-    min-height: calc(100vh - var(--header-height, 96px));
-    min-height: calc(100dvh - var(--header-height, 96px));
+    min-height: calc(100vh - var(--header-height, 64px));
+    min-height: calc(100dvh - var(--header-height, 64px));
     max-height: 820px;
     padding: 5rem 0;
   }
@@ -1297,7 +1238,7 @@ body {
   }
 }
 
-/* Full-Width Background Video Layer */
+/* Full-Width Background Media Layer */
 .hero-jcb-banner .hero-video-bg {
   position: absolute;
   inset: 0;
@@ -1305,7 +1246,7 @@ body {
   height: 100%;
   z-index: 0;
   overflow: hidden;
-  background: #121212 url("../images/Main-cover.png") center center / cover no-repeat;
+  background: #121212 url("../images/JCB Lift-Tech-Banner.png") center center / cover no-repeat;
 }
 
 .hero-jcb-banner .hero-video-bg .hero-bg-video {
@@ -1328,9 +1269,9 @@ body {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(12, 12, 12, 0.84) 0%,
-    rgba(12, 12, 12, 0.72) 55%,
-    rgba(12, 12, 12, 0.88) 100%
+    rgba(12, 12, 12, 0.78) 0%,
+    rgba(12, 12, 12, 0.65) 55%,
+    rgba(12, 12, 12, 0.82) 100%
   );
 }
 
@@ -1338,9 +1279,9 @@ body {
   .hero-jcb-banner .hero-video-bg .hero-video-overlay {
     background: linear-gradient(
       90deg,
-      rgba(12, 12, 12, 0.92) 0%,
-      rgba(12, 12, 12, 0.78) 48%,
-      rgba(12, 12, 12, 0.42) 100%
+      rgba(12, 12, 12, 0.86) 0%,
+      rgba(12, 12, 12, 0.62) 45%,
+      rgba(12, 12, 12, 0.22) 100%
     );
   }
 }
@@ -2287,7 +2228,7 @@ body {
   display: flex;
 }
 
-.most-quoted-section .equipment-quote-card {
+.equipment-quote-card {
   background-color: #ffffff;
   border: 1px solid #e8e8e8;
   border-radius: 2px;
@@ -2299,17 +2240,18 @@ body {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.most-quoted-section .equipment-quote-card:hover {
+.equipment-quote-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
   border-color: #d0d0d0;
 }
 
-.most-quoted-section .equipment-quote-card:hover .equipment-img {
+.equipment-quote-card:hover .equipment-img {
   transform: scale(1.04);
 }
 
-.most-quoted-section .equipment-quote-card .equipment-img-box {
+.equipment-quote-card .equipment-img-box {
+  display: block;
   width: 100%;
   position: relative;
   background-color: #f4f4f4;
@@ -2317,7 +2259,7 @@ body {
   aspect-ratio: 226 / 229;
 }
 
-.most-quoted-section .equipment-quote-card .equipment-img-box .equipment-img {
+.equipment-quote-card .equipment-img-box .equipment-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2326,7 +2268,7 @@ body {
   transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1);
 }
 
-.most-quoted-section .equipment-quote-card .equipment-body {
+.equipment-quote-card .equipment-body {
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -2334,12 +2276,12 @@ body {
 }
 
 @media (min-width: 1200px) {
-  .most-quoted-section .equipment-quote-card .equipment-body {
+  .equipment-quote-card .equipment-body {
     padding: 1.35rem;
   }
 }
 
-.most-quoted-section .equipment-quote-card .equipment-series {
+.equipment-quote-card .equipment-series {
   font-family: "Poppins", sans-serif;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -2351,12 +2293,12 @@ body {
 }
 
 @media (min-width: 1200px) {
-  .most-quoted-section .equipment-quote-card .equipment-series {
+  .equipment-quote-card .equipment-series {
     font-size: 0.75rem;
   }
 }
 
-.most-quoted-section .equipment-quote-card .equipment-name {
+.equipment-quote-card .equipment-name {
   font-family: "Oswald", "Poppins", sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
@@ -2368,18 +2310,27 @@ body {
 }
 
 @media (min-width: 768px) {
-  .most-quoted-section .equipment-quote-card .equipment-name {
+  .equipment-quote-card .equipment-name {
     font-size: 1.35rem;
   }
 }
 
 @media (min-width: 1200px) {
-  .most-quoted-section .equipment-quote-card .equipment-name {
+  .equipment-quote-card .equipment-name {
     font-size: 1.45rem;
   }
 }
 
-.most-quoted-section .equipment-quote-card .equipment-spec-badges {
+.equipment-quote-card .equipment-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.equipment-quote-card .equipment-name a:hover {
+  color: #b8860b;
+}
+
+.equipment-quote-card .equipment-spec-badges {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -2387,7 +2338,7 @@ body {
   margin-bottom: 1.25rem;
 }
 
-.most-quoted-section .equipment-quote-card .equipment-spec-badges .spec-badge {
+.equipment-quote-card .equipment-spec-badges .spec-badge {
   font-family: "Poppins", sans-serif;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -2399,25 +2350,25 @@ body {
   white-space: nowrap;
 }
 
-.most-quoted-section .equipment-quote-card .equipment-spec-badges .spec-badge.badge-dark {
+.equipment-quote-card .equipment-spec-badges .spec-badge.badge-dark {
   background-color: #161616;
   color: #f4b01c;
 }
 
-.most-quoted-section .equipment-quote-card .equipment-spec-badges .spec-badge.badge-light {
+.equipment-quote-card .equipment-spec-badges .spec-badge.badge-light {
   background-color: #f0f0f0;
   color: #444444;
   font-weight: 600;
 }
 
-.most-quoted-section .equipment-quote-card .equipment-action-row {
+.equipment-quote-card .equipment-action-row {
   margin-top: auto;
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.most-quoted-section .equipment-quote-card .btn-add-quote {
+.equipment-quote-card .btn-add-quote {
   flex: 1;
   height: 40px;
   background-color: #161616;
@@ -2434,22 +2385,23 @@ body {
   justify-content: center;
   gap: 0.35rem;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 @media (min-width: 1200px) {
-  .most-quoted-section .equipment-quote-card .btn-add-quote {
+  .equipment-quote-card .btn-add-quote {
     height: 42px;
     font-size: 0.8125rem;
   }
 }
 
-.most-quoted-section .equipment-quote-card .btn-add-quote:hover {
+.equipment-quote-card .btn-add-quote:hover {
   background-color: #f4b01c;
   color: #000000;
 }
 
-.most-quoted-section .equipment-quote-card .btn-quick-view {
+.equipment-quote-card .btn-quick-view {
   width: 40px;
   height: 40px;
   background-color: transparent;
@@ -2464,13 +2416,13 @@ body {
 }
 
 @media (min-width: 1200px) {
-  .most-quoted-section .equipment-quote-card .btn-quick-view {
+  .equipment-quote-card .btn-quick-view {
     width: 42px;
     height: 42px;
   }
 }
 
-.most-quoted-section .equipment-quote-card .btn-quick-view:hover {
+.equipment-quote-card .btn-quick-view:hover {
   border-color: #111111;
   background-color: #f8f8f8;
   color: #000000;
@@ -3595,7 +3547,7 @@ body {
 }
 
 .site-footer .footer-brand .footer-brand-logo .brand-jcb-logo {
-  height: 28px;
+  height: 50px;
   width: auto;
   border-radius: 2px;
   display: inline-block;
@@ -3605,7 +3557,7 @@ body {
 
 @media (min-width: 768px) {
   .site-footer .footer-brand .footer-brand-logo .brand-jcb-logo {
-    height: 32px;
+    height: 58px;
   }
 }
 

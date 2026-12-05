@@ -27,77 +27,6 @@ $jcb-yellow-hover: #d99b13 !default;
 }
 
 // ==========================================
-// Top Information Bar
-// ==========================================
-.site-topbar {
-  background-color: $topbar-bg;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 6px 0;
-  font-size: 0.75rem; // ~12px
-  color: $topbar-link-color;
-
-  .topbar-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-
-    @include media-up(md) {
-      justify-content: space-between;
-    }
-  }
-
-  .topbar-left {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-
-    @include media-up(sm) {
-      gap: 1.25rem;
-    }
-
-    @include media-up(md) {
-      justify-content: flex-start;
-      gap: 1.5rem;
-    }
-  }
-
-  .topbar-right {
-    display: none;
-    align-items: center;
-    gap: 1.5rem;
-
-    @include media-up(md) {
-      display: flex;
-    }
-  }
-
-  .topbar-item {
-    display: inline-flex;
-    align-items: center;
-    color: $topbar-link-color;
-    text-decoration: none;
-    transition: color 0.15s ease;
-
-    &:hover {
-      color: #ffffff;
-    }
-
-    &.text-muted {
-      color: $topbar-link-color !important;
-    }
-  }
-
-  .topbar-sep {
-    color: rgba(255, 255, 255, 0.18);
-    margin: 0 0.2rem;
-  }
-}
-
-// ==========================================
 // Main Site Header & Navbar
 // ==========================================
 .site-header {
@@ -134,7 +63,7 @@ $jcb-yellow-hover: #d99b13 !default;
     width: 100%;
     flex-basis: 100%;
     padding-top: 0.75rem;
-    max-height: calc(100vh - var(--header-height, 96px));
+    max-height: calc(100vh - var(--header-height, 64px));
     overflow-y: auto;
 
     @include media-up(lg) {
@@ -180,7 +109,7 @@ $jcb-yellow-hover: #d99b13 !default;
     }
 
     .brand-jcb-logo {
-      height: 26px;
+      height: 40px;
       width: auto;
       border-radius: 2px;
       display: inline-block;
@@ -188,11 +117,11 @@ $jcb-yellow-hover: #d99b13 !default;
       flex-shrink: 0;
 
       @include media-up(sm) {
-        height: 28px;
+        height: 46px;
       }
 
       @include media-up(md) {
-        height: 32px;
+        height: 52px;
       }
     }
 
