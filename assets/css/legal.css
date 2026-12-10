@@ -1,0 +1,382 @@
+/* ==========================================
+   Legal Pages Styles (legal.css)
+   Source: assets/scss/legal.scss
+   Pages: privacy-policy.html, terms-of-service.html
+   ========================================== */
+
+/* ==========================================
+   Legal Page Hero
+   ========================================== */
+.legal-page-hero {
+  background-color: #121212;
+  color: #ffffff;
+  padding: 2.75rem 0 2.5rem;
+  border-bottom: 2px solid #f4b01c;
+}
+
+@media (min-width: 768px) {
+  .legal-page-hero {
+    padding: 3.75rem 0 3.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .legal-page-hero {
+    padding: 4.5rem 0 3.75rem;
+  }
+}
+
+.legal-page-hero .page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #8c8c8c;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.legal-page-hero .page-breadcrumb a {
+  color: #a3a3a3;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.legal-page-hero .page-breadcrumb a:hover {
+  color: #f4b01c;
+}
+
+.legal-page-hero .page-breadcrumb .current {
+  color: #f4b01c;
+  font-weight: 600;
+}
+
+.legal-page-hero .page-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #f4b01c;
+  margin-bottom: 0.65rem;
+}
+
+.legal-page-hero h1,
+.legal-page-hero .h1 {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 576px) {
+  .legal-page-hero h1,
+  .legal-page-hero .h1 {
+    font-size: 2.65rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .legal-page-hero h1,
+  .legal-page-hero .h1 {
+    font-size: 3.15rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .legal-page-hero h1,
+  .legal-page-hero .h1 {
+    font-size: 3.5rem;
+  }
+}
+
+.legal-page-hero h1 .text-yellow,
+.legal-page-hero .h1 .text-yellow {
+  color: #f4b01c;
+}
+
+.legal-page-hero .page-lead {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #b8b8b8;
+  max-width: 680px;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .legal-page-hero .page-lead {
+    font-size: 1rem;
+  }
+}
+
+.legal-page-hero .legal-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.75rem;
+  color: #8c8c8c;
+}
+
+.legal-page-hero .legal-meta-bar strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==========================================
+   Legal Document Main Layout
+   ========================================== */
+.legal-document-section {
+  background-color: #f4f3ef;
+  padding: 3rem 0 4rem;
+  border-bottom: 1px solid #e6e4de;
+}
+
+@media (min-width: 768px) {
+  .legal-document-section {
+    padding: 4rem 0 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .legal-document-section {
+    padding: 4.5rem 0 5.5rem;
+  }
+}
+
+.legal-document-section .legal-toc-card {
+  background-color: #ffffff;
+  border: 1px solid #e4e2dc;
+  border-top: 3px solid #f4b01c;
+  border-radius: 2px;
+  padding: 1.5rem;
+}
+
+@media (min-width: 992px) {
+  .legal-document-section .legal-toc-card {
+    position: sticky;
+    top: calc(var(--header-height, 64px) + 1.5rem);
+  }
+}
+
+.legal-document-section .legal-toc-card .toc-title {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #111111;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #efefef;
+}
+
+.legal-document-section .legal-toc-card .toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.legal-document-section .legal-toc-card .toc-item {
+  margin-bottom: 0.5rem;
+}
+
+.legal-document-section .legal-toc-card .toc-item:last-child {
+  margin-bottom: 0;
+}
+
+.legal-document-section .legal-toc-card .toc-item a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #555555;
+  text-decoration: none;
+  line-height: 1.45;
+  transition: color 0.15s ease;
+}
+
+.legal-document-section .legal-toc-card .toc-item a .toc-num {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b8860b;
+  flex-shrink: 0;
+}
+
+.legal-document-section .legal-toc-card .toc-item a:hover {
+  color: #111111;
+}
+
+.legal-document-section .legal-toc-card .toc-related-box {
+  padding-top: 1rem;
+  border-top: 1px solid #efefef;
+  font-size: 0.78rem;
+  color: #666666;
+}
+
+.legal-document-section .legal-toc-card .toc-related-box a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-weight: 700;
+  color: #111111;
+  text-decoration: none;
+}
+
+.legal-document-section .legal-toc-card .toc-related-box a:hover {
+  color: #b8860b;
+}
+
+.legal-document-section .legal-content-card {
+  background-color: #ffffff;
+  border: 1px solid #e4e2dc;
+  border-radius: 2px;
+  padding: 1.75rem 1.35rem;
+}
+
+@media (min-width: 576px) {
+  .legal-document-section .legal-content-card {
+    padding: 2rem 1.85rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .legal-document-section .legal-content-card {
+    padding: 2.5rem 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .legal-document-section .legal-content-card {
+    padding: 2.75rem 3rem;
+  }
+}
+
+.legal-document-section .legal-clause {
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid #efefef;
+  scroll-margin-top: 96px;
+}
+
+.legal-document-section .legal-clause:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.legal-document-section .legal-clause .clause-num {
+  display: block;
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #b8860b;
+  margin-bottom: 0.35rem;
+}
+
+.legal-document-section .legal-clause .clause-heading {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #111111;
+  margin-bottom: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .legal-document-section .legal-clause .clause-heading {
+    font-size: 1.4rem;
+  }
+}
+
+.legal-document-section .legal-clause p {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: #4f4f4f;
+  margin-bottom: 0.9rem;
+}
+
+@media (min-width: 1200px) {
+  .legal-document-section .legal-clause p {
+    font-size: 0.9375rem;
+  }
+}
+
+.legal-document-section .legal-clause p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-document-section .legal-clause ul {
+  padding-left: 1.15rem;
+  margin: 0.5rem 0 0.9rem;
+}
+
+.legal-document-section .legal-clause ul li {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #4f4f4f;
+  margin-bottom: 0.45rem;
+}
+
+@media (min-width: 1200px) {
+  .legal-document-section .legal-clause ul li {
+    font-size: 0.9375rem;
+  }
+}
+
+.legal-document-section .legal-clause ul li:last-child {
+  margin-bottom: 0;
+}
+
+.legal-document-section .legal-clause a {
+  color: #111111;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-document-section .legal-clause a:hover {
+  color: #b8860b;
+}
+
+.legal-document-section .legal-contact-callout {
+  background-color: #141414;
+  color: #ffffff;
+  border-left: 3px solid #f4b01c;
+  border-radius: 2px;
+  padding: 1.25rem 1.35rem;
+  margin-top: 1.25rem;
+}
+
+.legal-document-section .legal-contact-callout .callout-title {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #f4b01c;
+  margin-bottom: 0.45rem;
+}
+
+.legal-document-section .legal-contact-callout p {
+  font-size: 0.84375rem;
+  line-height: 1.6;
+  color: #cccccc;
+  margin-bottom: 0.25rem;
+}
+
+.legal-document-section .legal-contact-callout a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.legal-document-section .legal-contact-callout a:hover {
+  color: #f4b01c;
+}
