@@ -1,0 +1,1362 @@
+/* ==========================================
+   Become a Distributor Page Styles (distributor.css)
+   Source: assets/scss/distributor.scss
+   ========================================== */
+
+/* ==========================================
+   Distributor Page Hero Banner
+   ========================================== */
+.hero-jcb-banner.distributor-page-hero {
+  background-color: #141414;
+  min-height: 440px;
+  padding: 2.75rem 0 3.25rem;
+  border-bottom: none;
+}
+
+@media (min-width: 576px) {
+  .hero-jcb-banner.distributor-page-hero {
+    min-height: 480px;
+    padding: 3.25rem 0 3.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-jcb-banner.distributor-page-hero {
+    min-height: 520px;
+    padding: 3.75rem 0 4.25rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-jcb-banner.distributor-page-hero {
+    min-height: 550px;
+    max-height: 620px;
+    padding: 4.25rem 0 4.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-jcb-banner.distributor-page-hero {
+    min-height: 580px;
+    max-height: 640px;
+    padding: 4.5rem 0 5rem;
+  }
+}
+
+.hero-jcb-banner.distributor-page-hero .hero-video-bg {
+  background: #141414 url("../images/distributor-banner.jpg") right center / cover no-repeat;
+}
+
+.hero-jcb-banner.distributor-page-hero .hero-video-bg .hero-bg-video {
+  object-position: 78% center;
+}
+
+@media (min-width: 992px) {
+  .hero-jcb-banner.distributor-page-hero .hero-video-bg .hero-bg-video {
+    object-position: right center;
+  }
+}
+
+.hero-jcb-banner.distributor-page-hero .hero-video-bg .hero-video-overlay {
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.88) 0%, rgba(20, 20, 20, 0.78) 60%, rgba(20, 20, 20, 0.92) 100%);
+}
+
+@media (min-width: 992px) {
+  .hero-jcb-banner.distributor-page-hero .hero-video-bg .hero-video-overlay {
+    background: linear-gradient(90deg, rgba(20, 20, 20, 0.96) 0%, rgba(20, 20, 20, 0.72) 38%, rgba(20, 20, 20, 0.12) 60%, rgba(20, 20, 20, 0.02) 100%);
+  }
+}
+
+.hero-jcb-banner.distributor-page-hero .page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #8c8c8c;
+  margin-bottom: 1.35rem;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 992px) {
+  .hero-jcb-banner.distributor-page-hero .page-breadcrumb {
+    margin-bottom: 2rem;
+  }
+}
+
+.hero-jcb-banner.distributor-page-hero .page-breadcrumb a {
+  color: #a3a3a3;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.hero-jcb-banner.distributor-page-hero .page-breadcrumb a:hover {
+  color: #f4b01c;
+}
+
+.hero-jcb-banner.distributor-page-hero .page-breadcrumb .current {
+  color: #f4b01c;
+  font-weight: 600;
+}
+
+.hero-jcb-banner.distributor-page-hero .page-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #f4b01c;
+  margin-bottom: 0.7rem;
+}
+
+.hero-jcb-banner.distributor-page-hero h1,
+.hero-jcb-banner.distributor-page-hero .h1 {
+  font-size: 2.15rem;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 576px) {
+  .hero-jcb-banner.distributor-page-hero h1,
+  .hero-jcb-banner.distributor-page-hero .h1 {
+    font-size: 2.65rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-jcb-banner.distributor-page-hero h1,
+  .hero-jcb-banner.distributor-page-hero .h1 {
+    font-size: 3.15rem;
+    margin-bottom: 1.15rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-jcb-banner.distributor-page-hero h1,
+  .hero-jcb-banner.distributor-page-hero .h1 {
+    font-size: 3.55rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-jcb-banner.distributor-page-hero h1,
+  .hero-jcb-banner.distributor-page-hero .h1 {
+    font-size: 4rem;
+    margin-bottom: 1.35rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero-jcb-banner.distributor-page-hero h1,
+  .hero-jcb-banner.distributor-page-hero .h1 {
+    font-size: 4.35rem;
+  }
+}
+
+.hero-jcb-banner.distributor-page-hero .hero-description {
+  color: #b8b8b8;
+  max-width: 530px;
+  margin-bottom: 1.65rem;
+}
+
+@media (min-width: 992px) {
+  .hero-jcb-banner.distributor-page-hero .hero-description {
+    margin-bottom: 2rem;
+  }
+}
+
+.hero-jcb-banner.distributor-page-hero .hero-cta-group .btn-jcb-outline {
+  background-color: rgba(20, 20, 20, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+/* ==========================================
+   Yellow Partner Highlights Ticker Strip
+   ========================================== */
+.distributor-highlights-strip {
+  background-color: #f4b01c;
+  color: #111111;
+  width: 100%;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+  .distributor-highlights-strip {
+    padding: 1rem 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .distributor-highlights-strip {
+    padding: 1.1rem 0;
+  }
+}
+
+.distributor-highlights-strip .highlights-track {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 1.5rem;
+}
+
+.distributor-highlights-strip .highlights-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .distributor-highlights-strip .highlights-track {
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 1rem 2rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .distributor-highlights-strip .highlights-track {
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.distributor-highlights-strip .highlight-item {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #111111;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .distributor-highlights-strip .highlight-item {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .distributor-highlights-strip .highlight-item {
+    font-size: 0.875rem;
+    letter-spacing: 1px;
+  }
+}
+
+/* ==========================================
+   01 — Why Partner: Range Customers Can Trust
+   ========================================== */
+.why-partner-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #eceae4;
+}
+
+@media (min-width: 768px) {
+  .why-partner-section {
+    padding: 4.5rem 0 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .why-partner-section {
+    padding: 5.25rem 0 5.75rem;
+  }
+}
+
+.why-partner-section .partner-header {
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .why-partner-section .partner-header {
+    margin-bottom: 3rem;
+  }
+}
+
+.why-partner-section .partner-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #b8860b;
+  margin-bottom: 0.6rem;
+}
+
+.why-partner-section .partner-heading {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0;
+}
+
+@media (min-width: 576px) {
+  .why-partner-section .partner-heading {
+    font-size: 2.15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .why-partner-section .partner-heading {
+    font-size: 2.45rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .why-partner-section .partner-heading {
+    font-size: 2.75rem;
+  }
+}
+
+.why-partner-section .partner-lead {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #5a5a5a;
+  margin: 0;
+}
+
+@media (min-width: 992px) {
+  .why-partner-section .partner-lead {
+    text-align: left;
+    padding-bottom: 0.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .why-partner-section .partner-lead {
+    font-size: 0.9375rem;
+  }
+}
+
+.why-partner-section .partner-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 576px) {
+  .why-partner-section .partner-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .why-partner-section .partner-pillars-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .why-partner-section .partner-pillars-grid {
+    gap: 2rem;
+  }
+}
+
+.why-partner-section .partner-pillar-item {
+  border-top: 2px solid #f4b01c;
+  padding-top: 1.25rem;
+}
+
+.why-partner-section .partner-pillar-item .pillar-num {
+  display: block;
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #b8860b;
+  margin-bottom: 0.65rem;
+}
+
+.why-partner-section .partner-pillar-item .pillar-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111111;
+  margin-bottom: 0.6rem;
+}
+
+@media (min-width: 1200px) {
+  .why-partner-section .partner-pillar-item .pillar-title {
+    font-size: 1.05rem;
+  }
+}
+
+.why-partner-section .partner-pillar-item .pillar-desc {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: #666666;
+  margin: 0;
+}
+
+@media (min-width: 1200px) {
+  .why-partner-section .partner-pillar-item .pillar-desc {
+    font-size: 0.84375rem;
+  }
+}
+
+/* ==========================================
+   02 — Product Range: What You Can Distribute
+   ========================================== */
+.distribute-range-section {
+  background-color: #f4f3ef;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #e6e4de;
+}
+
+@media (min-width: 768px) {
+  .distribute-range-section {
+    padding: 4.5rem 0 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .distribute-range-section {
+    padding: 5.25rem 0 5.75rem;
+  }
+}
+
+.distribute-range-section .range-header {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .distribute-range-section .range-header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.distribute-range-section .range-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #b8860b;
+  margin-bottom: 0.45rem;
+}
+
+.distribute-range-section .range-heading {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0;
+}
+
+@media (min-width: 576px) {
+  .distribute-range-section .range-heading {
+    font-size: 2.15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .distribute-range-section .range-heading {
+    font-size: 2.45rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .distribute-range-section .range-heading {
+    font-size: 2.75rem;
+  }
+}
+
+.distribute-range-section .browse-catalogue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: #111111;
+  text-decoration: none;
+  border-bottom: 1.5px solid #111111;
+  padding-bottom: 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.distribute-range-section .browse-catalogue-link:hover {
+  color: #b8860b;
+  border-color: #b8860b;
+}
+
+.distribute-range-section .distribute-range-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 576px) {
+  .distribute-range-section .distribute-range-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .distribute-range-section .distribute-range-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.35rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .distribute-range-section .distribute-range-grid {
+    gap: 1.5rem;
+  }
+}
+
+.distribute-range-section .distribute-range-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #141414;
+  aspect-ratio: 3 / 3.85;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-decoration: none;
+}
+
+.distribute-range-section .distribute-range-card .range-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.45s ease;
+  z-index: 0;
+}
+
+.distribute-range-section .distribute-range-card .range-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0.04) 0%, rgba(12, 12, 12, 0.32) 42%, rgba(10, 10, 10, 0.88) 70%, rgba(8, 8, 8, 0.98) 100%);
+}
+
+.distribute-range-section .distribute-range-card .range-card-content {
+  position: relative;
+  z-index: 2;
+  padding: 1.35rem 1.25rem 1.25rem;
+}
+
+@media (min-width: 1200px) {
+  .distribute-range-section .distribute-range-card .range-card-content {
+    padding: 1.5rem 1.4rem 1.4rem;
+  }
+}
+
+.distribute-range-section .distribute-range-card .range-count {
+  display: block;
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #f4b01c;
+  margin-bottom: 0.3rem;
+}
+
+.distribute-range-section .distribute-range-card .range-title {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+
+@media (min-width: 1200px) {
+  .distribute-range-section .distribute-range-card .range-title {
+    font-size: 1.25rem;
+  }
+}
+
+.distribute-range-section .distribute-range-card .range-desc {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #b5b5b5;
+  margin-bottom: 0.95rem;
+}
+
+.distribute-range-section .distribute-range-card .range-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f4b01c;
+  transition: color 0.15s ease;
+}
+
+.distribute-range-section .distribute-range-card .range-cta .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.distribute-range-section .distribute-range-card:hover .range-card-bg {
+  transform: scale(1.04);
+}
+
+.distribute-range-section .distribute-range-card:hover .range-cta {
+  color: #ffffff;
+}
+
+.distribute-range-section .distribute-range-card:hover .range-cta .arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   03 — Who We Look For: Partner Profiles
+   ========================================== */
+.who-we-look-section {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 768px) {
+  .who-we-look-section {
+    padding: 4.5rem 0 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .who-we-look-section {
+    padding: 5.25rem 0 5.75rem;
+  }
+}
+
+.who-we-look-section .who-header {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .who-we-look-section .who-header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.who-we-look-section .who-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #f4b01c;
+  margin-bottom: 0.45rem;
+}
+
+.who-we-look-section .who-heading {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+@media (min-width: 576px) {
+  .who-we-look-section .who-heading {
+    font-size: 2.15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .who-we-look-section .who-heading {
+    font-size: 2.45rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .who-we-look-section .who-heading {
+    font-size: 2.75rem;
+  }
+}
+
+.who-we-look-section .who-we-look-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: #141414;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+@media (min-width: 576px) {
+  .who-we-look-section .who-we-look-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .who-we-look-section .who-we-look-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.who-we-look-section .who-profile-card {
+  padding: 1.65rem 1.4rem 1.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.who-we-look-section .who-profile-card:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 576px) {
+  .who-we-look-section .who-profile-card:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .who-we-look-section .who-profile-card:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .who-we-look-section .who-profile-card {
+    padding: 2rem 1.65rem 2.35rem;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .who-we-look-section .who-profile-card:last-child {
+    border-right: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .who-we-look-section .who-profile-card {
+    padding: 2.25rem 1.85rem 2.6rem;
+  }
+}
+
+.who-we-look-section .who-profile-card:hover {
+  background-color: #191919;
+}
+
+.who-we-look-section .who-profile-card .profile-num {
+  display: block;
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f4b01c;
+  margin-bottom: 0.75rem;
+}
+
+.who-we-look-section .who-profile-card .profile-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+
+@media (min-width: 1200px) {
+  .who-we-look-section .who-profile-card .profile-title {
+    font-size: 1.125rem;
+  }
+}
+
+.who-we-look-section .who-profile-card .profile-desc {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #8c8c8c;
+  margin: 0;
+}
+
+/* ==========================================
+   04 — The Partnership: What Each Side Brings
+   ========================================== */
+.partnership-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #eceae4;
+}
+
+@media (min-width: 768px) {
+  .partnership-section {
+    padding: 4.5rem 0 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .partnership-section {
+    padding: 5.25rem 0 5.75rem;
+  }
+}
+
+.partnership-section .partnership-header {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .partnership-section .partnership-header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.partnership-section .partnership-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #b8860b;
+  margin-bottom: 0.45rem;
+}
+
+.partnership-section .partnership-heading {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0;
+}
+
+@media (min-width: 576px) {
+  .partnership-section .partnership-heading {
+    font-size: 2.15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .partnership-section .partnership-heading {
+    font-size: 2.45rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .partnership-section .partnership-heading {
+    font-size: 2.75rem;
+  }
+}
+
+.partnership-section .partnership-card {
+  border-radius: 2px;
+  padding: 1.75rem 1.5rem 1.25rem;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .partnership-section .partnership-card {
+    padding: 2.15rem 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .partnership-section .partnership-card {
+    padding: 2.35rem 2.25rem 1.75rem;
+  }
+}
+
+.partnership-section .partnership-card .card-title {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .partnership-section .partnership-card .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.35rem;
+  }
+}
+
+.partnership-section .partnership-card .partnership-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.partnership-section .partnership-card .partnership-list-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.84375rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  .partnership-section .partnership-card .partnership-list-item {
+    padding: 0.95rem 0;
+    font-size: 0.875rem;
+  }
+}
+
+.partnership-section .partnership-card .partnership-list-item:last-child {
+  border-bottom: none;
+}
+
+.partnership-section .partnership-card .partnership-list-item .item-arrow {
+  color: #f4b01c;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.partnership-section .partnership-card.partnership-card--dark {
+  background-color: #141414;
+  color: #ffffff;
+  border: 1px solid #141414;
+  border-top: 3px solid #f4b01c;
+}
+
+.partnership-section .partnership-card.partnership-card--dark .card-title {
+  color: #ffffff;
+}
+
+.partnership-section .partnership-card.partnership-card--dark .partnership-list-item {
+  color: #cccccc;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.partnership-section .partnership-card.partnership-card--dark .partnership-list-item + .partnership-list-item {
+  border-top: none;
+}
+
+.partnership-section .partnership-card.partnership-card--light {
+  background-color: #ffffff;
+  color: #111111;
+  border: 1px solid #e6e4de;
+  border-top: 3px solid #111111;
+}
+
+.partnership-section .partnership-card.partnership-card--light .card-title {
+  color: #111111;
+}
+
+.partnership-section .partnership-card.partnership-card--light .partnership-list-item {
+  color: #3a3a3a;
+  border-bottom: 1px solid #efefef;
+  border-top: 1px solid #efefef;
+}
+
+.partnership-section .partnership-card.partnership-card--light .partnership-list-item + .partnership-list-item {
+  border-top: none;
+}
+
+.partnership-section .partnership-card.partnership-card--light .partnership-list-item .item-arrow {
+  color: #b8860b;
+}
+
+/* ==========================================
+   05 — How It Works: Four Steps to Partnership
+   ========================================== */
+.how-it-works-section {
+  background-color: #f4f3ef;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #e6e4de;
+}
+
+@media (min-width: 768px) {
+  .how-it-works-section {
+    padding: 4.5rem 0 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .how-it-works-section {
+    padding: 5.25rem 0 5.75rem;
+  }
+}
+
+.how-it-works-section .how-header {
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .how-it-works-section .how-header {
+    margin-bottom: 2.75rem;
+  }
+}
+
+.how-it-works-section .how-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #b8860b;
+  margin-bottom: 0.45rem;
+}
+
+.how-it-works-section .how-heading {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0;
+}
+
+@media (min-width: 576px) {
+  .how-it-works-section .how-heading {
+    font-size: 2.15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .how-it-works-section .how-heading {
+    font-size: 2.45rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .how-it-works-section .how-heading {
+    font-size: 2.75rem;
+  }
+}
+
+.how-it-works-section .partner-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 576px) {
+  .how-it-works-section .partner-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .how-it-works-section .partner-pillars-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .how-it-works-section .partner-pillars-grid {
+    gap: 2rem;
+  }
+}
+
+.how-it-works-section .partner-pillar-item {
+  border-top: 2px solid #f4b01c;
+  padding-top: 1.25rem;
+}
+
+.how-it-works-section .partner-pillar-item .pillar-num {
+  display: block;
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #b8860b;
+  margin-bottom: 0.65rem;
+}
+
+.how-it-works-section .partner-pillar-item .pillar-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111111;
+  margin-bottom: 0.6rem;
+}
+
+@media (min-width: 1200px) {
+  .how-it-works-section .partner-pillar-item .pillar-title {
+    font-size: 1.05rem;
+  }
+}
+
+.how-it-works-section .partner-pillar-item .pillar-desc {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: #666666;
+  margin: 0;
+}
+
+@media (min-width: 1200px) {
+  .how-it-works-section .partner-pillar-item .pillar-desc {
+    font-size: 0.84375rem;
+  }
+}
+
+/* ==========================================
+   06 — The Opportunity: GCC & MENA Market
+   ========================================== */
+.opportunity-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid #eceae4;
+}
+
+@media (min-width: 768px) {
+  .opportunity-section {
+    padding: 4.5rem 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .opportunity-section {
+    padding: 5.25rem 0;
+  }
+}
+
+.opportunity-section .opportunity-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #b8860b;
+  margin-bottom: 0.6rem;
+}
+
+.opportunity-section .opportunity-heading {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0;
+  max-width: 420px;
+}
+
+@media (min-width: 576px) {
+  .opportunity-section .opportunity-heading {
+    font-size: 2.15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .opportunity-section .opportunity-heading {
+    font-size: 2.35rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .opportunity-section .opportunity-heading {
+    font-size: 2.6rem;
+  }
+}
+
+.opportunity-section .opportunity-copy {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: #4f4f4f;
+  max-width: 650px;
+}
+
+@media (min-width: 992px) {
+  .opportunity-section .opportunity-copy {
+    margin-left: auto;
+    padding-top: 1.15rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .opportunity-section .opportunity-copy {
+    font-size: 0.9375rem;
+  }
+}
+
+.opportunity-section .opportunity-copy p {
+  margin-bottom: 1.15rem;
+}
+
+.opportunity-section .opportunity-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.opportunity-section .opportunity-copy a {
+  color: #111111;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.15s ease;
+}
+
+.opportunity-section .opportunity-copy a:hover {
+  color: #b8860b;
+}
+
+/* ==========================================
+   07 — FAQ: Distributor Questions
+   ========================================== */
+.distributor-faq-section {
+  background-color: #f4f3ef;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #e6e4de;
+}
+
+@media (min-width: 768px) {
+  .distributor-faq-section {
+    padding: 4.5rem 0 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .distributor-faq-section {
+    padding: 5.25rem 0 5.75rem;
+  }
+}
+
+.distributor-faq-section .faq-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #b8860b;
+  margin-bottom: 0.6rem;
+}
+
+.distributor-faq-section .faq-heading {
+  font-family: "Oswald", "Poppins", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0;
+}
+
+@media (min-width: 576px) {
+  .distributor-faq-section .faq-heading {
+    font-size: 2.15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .distributor-faq-section .faq-heading {
+    font-size: 2.35rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .distributor-faq-section .faq-heading {
+    font-size: 2.6rem;
+  }
+}
+
+.distributor-faq-section .distributor-faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.distributor-faq-section .distributor-faq-accordion .accordion-item {
+  background-color: #ffffff;
+  border: 1px solid #e6e4de;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.distributor-faq-section .distributor-faq-accordion .accordion-button {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 1.15rem 1.35rem;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .distributor-faq-section .distributor-faq-accordion .accordion-button {
+    font-size: 0.95rem;
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.distributor-faq-section .distributor-faq-accordion .accordion-button::after {
+  content: "\2212";
+  background-image: none;
+  width: auto;
+  height: auto;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #b8860b;
+  transform: none;
+  flex-shrink: 0;
+}
+
+.distributor-faq-section .distributor-faq-accordion .accordion-button.collapsed::after {
+  content: "+";
+}
+
+.distributor-faq-section .distributor-faq-accordion .accordion-button:not(.collapsed) {
+  background-color: #ffffff;
+  color: #111111;
+  box-shadow: none;
+}
+
+.distributor-faq-section .distributor-faq-accordion .accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.distributor-faq-section .distributor-faq-accordion .accordion-body {
+  padding: 0 1.35rem 1.25rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: #666666;
+}
+
+@media (min-width: 768px) {
+  .distributor-faq-section .distributor-faq-accordion .accordion-body {
+    padding: 0 1.5rem 1.35rem;
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,1233 @@
+// ==========================================
+// Become a Distributor Page Styles (distributor.scss)
+// Compiled to: assets/css/distributor.css
+// ==========================================
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+  xxxl: 1600px
+) !default;
+
+@mixin media-up($breakpoint) {
+  @if map-has-key($grid-breakpoints, $breakpoint) {
+    $value: map-get($grid-breakpoints, $breakpoint);
+    @if $value > 0 {
+      @media (min-width: $value) {
+        @content;
+      }
+    } @else {
+      @content;
+    }
+  } @else {
+    @media (min-width: $breakpoint) {
+      @content;
+    }
+  }
+}
+
+$distributor-dark-bg: #141414 !default;
+$distributor-yellow: #f4b01c !default;
+
+// ==========================================
+// Distributor Page Hero Banner
+// ==========================================
+.hero-jcb-banner.distributor-page-hero {
+  background-color: $distributor-dark-bg;
+  min-height: 440px;
+  padding: 2.75rem 0 3.25rem;
+  border-bottom: none;
+
+  @include media-up(sm) {
+    min-height: 480px;
+    padding: 3.25rem 0 3.75rem;
+  }
+
+  @include media-up(md) {
+    min-height: 520px;
+    padding: 3.75rem 0 4.25rem;
+  }
+
+  @include media-up(lg) {
+    min-height: 550px;
+    max-height: 620px;
+    padding: 4.25rem 0 4.75rem;
+  }
+
+  @include media-up(xl) {
+    min-height: 580px;
+    max-height: 640px;
+    padding: 4.5rem 0 5rem;
+  }
+
+  .hero-video-bg {
+    background: $distributor-dark-bg url("../images/distributor-banner.jpg") right center / cover no-repeat;
+
+    .hero-bg-video {
+      object-position: 78% center;
+
+      @include media-up(lg) {
+        object-position: right center;
+      }
+    }
+
+    .hero-video-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(20, 20, 20, 0.88) 0%,
+        rgba(20, 20, 20, 0.78) 60%,
+        rgba(20, 20, 20, 0.92) 100%
+      );
+
+      @include media-up(lg) {
+        background: linear-gradient(
+          90deg,
+          rgba(20, 20, 20, 0.96) 0%,
+          rgba(20, 20, 20, 0.72) 38%,
+          rgba(20, 20, 20, 0.12) 60%,
+          rgba(20, 20, 20, 0.02) 100%
+        );
+      }
+    }
+  }
+
+  .page-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #8c8c8c;
+    margin-bottom: 1.35rem;
+    flex-wrap: wrap;
+
+    @include media-up(lg) {
+      margin-bottom: 2rem;
+    }
+
+    a {
+      color: #a3a3a3;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $distributor-yellow;
+      }
+    }
+
+    .current {
+      color: $distributor-yellow;
+      font-weight: 600;
+    }
+  }
+
+  .page-eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $distributor-yellow;
+    margin-bottom: 0.7rem;
+  }
+
+  h1, .h1 {
+    font-size: 2.15rem;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+
+    @include media-up(sm) {
+      font-size: 2.65rem;
+    }
+
+    @include media-up(md) {
+      font-size: 3.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    @include media-up(lg) {
+      font-size: 3.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 4rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @include media-up(xxl) {
+      font-size: 4.35rem;
+    }
+  }
+
+  .hero-description {
+    color: #b8b8b8;
+    max-width: 530px;
+    margin-bottom: 1.65rem;
+
+    @include media-up(lg) {
+      margin-bottom: 2rem;
+    }
+  }
+
+  .hero-cta-group {
+    .btn-jcb-outline {
+      background-color: rgba(20, 20, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+  }
+}
+
+// ==========================================
+// Yellow Partner Highlights Ticker Strip
+// ==========================================
+.distributor-highlights-strip {
+  background-color: $distributor-yellow;
+  color: #111111;
+  width: 100%;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+  @include media-up(md) {
+    padding: 1rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 1.1rem 0;
+  }
+
+  .highlights-track {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1.5rem;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include media-up(md) {
+      justify-content: center;
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: 1rem 2rem;
+    }
+
+    @include media-up(lg) {
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+
+  .highlight-item {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #111111;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    @include media-up(md) {
+      font-size: 0.8125rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 0.875rem;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+// ==========================================
+// 01 — Why Partner: Range Customers Can Trust
+// ==========================================
+.why-partner-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #eceae4;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 5.75rem;
+  }
+
+  .partner-header {
+    margin-bottom: 2.25rem;
+
+    @include media-up(md) {
+      margin-bottom: 3rem;
+    }
+  }
+
+  .partner-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #b8860b;
+    margin-bottom: 0.6rem;
+  }
+
+  .partner-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .partner-lead {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #5a5a5a;
+    margin: 0;
+
+    @include media-up(lg) {
+      text-align: left;
+      padding-bottom: 0.25rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .partner-pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+
+    @include media-up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 1.5rem;
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+    }
+
+    @include media-up(xl) {
+      gap: 2rem;
+    }
+  }
+
+  .partner-pillar-item {
+    border-top: 2px solid $distributor-yellow;
+    padding-top: 1.25rem;
+
+    .pillar-num {
+      display: block;
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #b8860b;
+      margin-bottom: 0.65rem;
+    }
+
+    .pillar-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #111111;
+      margin-bottom: 0.6rem;
+
+      @include media-up(xl) {
+        font-size: 1.05rem;
+      }
+    }
+
+    .pillar-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      color: #666666;
+      margin: 0;
+
+      @include media-up(xl) {
+        font-size: 0.84375rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 02 — Product Range: What You Can Distribute
+// ==========================================
+.distribute-range-section {
+  background-color: #f4f3ef;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #e6e4de;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 5.75rem;
+  }
+
+  .range-header {
+    margin-bottom: 2rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .range-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #b8860b;
+    margin-bottom: 0.45rem;
+  }
+
+  .range-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .browse-catalogue-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.84375rem;
+    font-weight: 700;
+    color: #111111;
+    text-decoration: none;
+    border-bottom: 1.5px solid #111111;
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      color: #b8860b;
+      border-color: #b8860b;
+    }
+  }
+
+  .distribute-range-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+
+    @include media-up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    @include media-up(xl) {
+      gap: 1.5rem;
+    }
+  }
+
+  .distribute-range-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: #141414;
+    aspect-ratio: 3 / 3.85;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-decoration: none;
+
+    .range-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.45s ease;
+      z-index: 0;
+    }
+
+    .range-card-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 12, 12, 0.04) 0%,
+        rgba(12, 12, 12, 0.32) 42%,
+        rgba(10, 10, 10, 0.88) 70%,
+        rgba(8, 8, 8, 0.98) 100%
+      );
+    }
+
+    .range-card-content {
+      position: relative;
+      z-index: 2;
+      padding: 1.35rem 1.25rem 1.25rem;
+
+      @include media-up(xl) {
+        padding: 1.5rem 1.4rem 1.4rem;
+      }
+    }
+
+    .range-count {
+      display: block;
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: $distributor-yellow;
+      margin-bottom: 0.3rem;
+    }
+
+    .range-title {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+
+      @include media-up(xl) {
+        font-size: 1.25rem;
+      }
+    }
+
+    .range-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #b5b5b5;
+      margin-bottom: 0.95rem;
+    }
+
+    .range-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: $distributor-yellow;
+      transition: color 0.15s ease;
+
+      .arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+    }
+
+    &:hover {
+      .range-card-bg {
+        transform: scale(1.04);
+      }
+
+      .range-cta {
+        color: #ffffff;
+
+        .arrow {
+          transform: translateX(4px);
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// 03 — Who We Look For: Partner Profiles
+// ==========================================
+.who-we-look-section {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 5.75rem;
+  }
+
+  .who-header {
+    margin-bottom: 2rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .who-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $distributor-yellow;
+    margin-bottom: 0.45rem;
+  }
+
+  .who-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .who-we-look-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: #141414;
+    border-radius: 2px;
+    overflow: hidden;
+
+    @include media-up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .who-profile-card {
+    padding: 1.65rem 1.4rem 1.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    position: relative;
+    transition: background-color 0.2s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include media-up(sm) {
+      &:nth-child(odd) {
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      &:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @include media-up(lg) {
+      padding: 2rem 1.65rem 2.35rem;
+      border-bottom: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.09);
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    @include media-up(xl) {
+      padding: 2.25rem 1.85rem 2.6rem;
+    }
+
+    &:hover {
+      background-color: #191919;
+    }
+
+    .profile-num {
+      display: block;
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: $distributor-yellow;
+      margin-bottom: 0.75rem;
+    }
+
+    .profile-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+
+      @include media-up(xl) {
+        font-size: 1.125rem;
+      }
+    }
+
+    .profile-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: #8c8c8c;
+      margin: 0;
+    }
+  }
+}
+
+// ==========================================
+// 04 — The Partnership: What Each Side Brings
+// ==========================================
+.partnership-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #eceae4;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 5.75rem;
+  }
+
+  .partnership-header {
+    margin-bottom: 2rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .partnership-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #b8860b;
+    margin-bottom: 0.45rem;
+  }
+
+  .partnership-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .partnership-card {
+    border-radius: 2px;
+    padding: 1.75rem 1.5rem 1.25rem;
+    height: 100%;
+
+    @include media-up(md) {
+      padding: 2.15rem 2rem 1.5rem;
+    }
+
+    @include media-up(xl) {
+      padding: 2.35rem 2.25rem 1.75rem;
+    }
+
+    .card-title {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 1.15rem;
+
+      @include media-up(md) {
+        font-size: 1.25rem;
+        margin-bottom: 1.35rem;
+      }
+    }
+
+    .partnership-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .partnership-list-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.84375rem;
+      line-height: 1.55;
+
+      @include media-up(md) {
+        padding: 0.95rem 0;
+        font-size: 0.875rem;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .item-arrow {
+        color: $distributor-yellow;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+    }
+
+    &.partnership-card--dark {
+      background-color: #141414;
+      color: #ffffff;
+      border: 1px solid #141414;
+      border-top: 3px solid $distributor-yellow;
+
+      .card-title {
+        color: #ffffff;
+      }
+
+      .partnership-list-item {
+        color: #cccccc;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        & + .partnership-list-item {
+          border-top: none;
+        }
+      }
+    }
+
+    &.partnership-card--light {
+      background-color: #ffffff;
+      color: #111111;
+      border: 1px solid #e6e4de;
+      border-top: 3px solid #111111;
+
+      .card-title {
+        color: #111111;
+      }
+
+      .partnership-list-item {
+        color: #3a3a3a;
+        border-bottom: 1px solid #efefef;
+        border-top: 1px solid #efefef;
+
+        & + .partnership-list-item {
+          border-top: none;
+        }
+
+        .item-arrow {
+          color: #b8860b;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// 05 — How It Works: Four Steps to Partnership
+// ==========================================
+.how-it-works-section {
+  background-color: #f4f3ef;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #e6e4de;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 5.75rem;
+  }
+
+  .how-header {
+    margin-bottom: 2.25rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.75rem;
+    }
+  }
+
+  .how-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #b8860b;
+    margin-bottom: 0.45rem;
+  }
+
+  .how-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+}
+
+.why-partner-section .partner-pillars-grid,
+.how-it-works-section .partner-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+
+  @include media-up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+
+  @include media-up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+  }
+
+  @include media-up(xl) {
+    gap: 2rem;
+  }
+}
+
+.why-partner-section .partner-pillar-item,
+.how-it-works-section .partner-pillar-item {
+  border-top: 2px solid $distributor-yellow;
+  padding-top: 1.25rem;
+
+  .pillar-num {
+    display: block;
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #b8860b;
+    margin-bottom: 0.65rem;
+  }
+
+  .pillar-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #111111;
+    margin-bottom: 0.6rem;
+
+    @include media-up(xl) {
+      font-size: 1.05rem;
+    }
+  }
+
+  .pillar-desc {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: #666666;
+    margin: 0;
+
+    @include media-up(xl) {
+      font-size: 0.84375rem;
+    }
+  }
+}
+
+// ==========================================
+// 06 — The Opportunity: GCC & MENA Market
+// ==========================================
+.opportunity-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid #eceae4;
+
+  @include media-up(md) {
+    padding: 4.5rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0;
+  }
+
+  .opportunity-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #b8860b;
+    margin-bottom: 0.6rem;
+  }
+
+  .opportunity-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+    max-width: 420px;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.35rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.6rem;
+    }
+  }
+
+  .opportunity-copy {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: #4f4f4f;
+    max-width: 650px;
+
+    @include media-up(lg) {
+      margin-left: auto;
+      padding-top: 1.15rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 0.9375rem;
+    }
+
+    p {
+      margin-bottom: 1.15rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    a {
+      color: #111111;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: #b8860b;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 07 — FAQ: Distributor Questions
+// ==========================================
+.distributor-faq-section {
+  background-color: #f4f3ef;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #e6e4de;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 5.75rem;
+  }
+
+  .faq-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #b8860b;
+    margin-bottom: 0.6rem;
+  }
+
+  .faq-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.35rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.6rem;
+    }
+  }
+
+  .distributor-faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .accordion-item {
+      background-color: #ffffff;
+      border: 1px solid #e6e4de;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .accordion-button {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 1.15rem 1.35rem;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+
+      @include media-up(md) {
+        font-size: 0.95rem;
+        padding: 1.25rem 1.5rem;
+      }
+
+      &::after {
+        content: "\2212";
+        background-image: none;
+        width: auto;
+        height: auto;
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1;
+        color: #b8860b;
+        transform: none;
+        flex-shrink: 0;
+      }
+
+      &.collapsed::after {
+        content: "+";
+      }
+
+      &:not(.collapsed) {
+        background-color: #ffffff;
+        color: #111111;
+        box-shadow: none;
+      }
+
+      &:focus {
+        box-shadow: none;
+        border-color: transparent;
+      }
+    }
+
+    .accordion-body {
+      padding: 0 1.35rem 1.25rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: #666666;
+
+      @include media-up(md) {
+        padding: 0 1.5rem 1.35rem;
+        font-size: 0.875rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,2233 @@
+// ==========================================
+// Industries Page Styles (industries.scss)
+// Compiled to: assets/css/industries.css
+// ==========================================
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+  xxxl: 1600px
+) !default;
+
+@mixin media-up($breakpoint) {
+  @if map-has-key($grid-breakpoints, $breakpoint) {
+    $value: map-get($grid-breakpoints, $breakpoint);
+    @if $value > 0 {
+      @media (min-width: $value) {
+        @content;
+      }
+    } @else {
+      @content;
+    }
+  } @else {
+    @media (min-width: $breakpoint) {
+      @content;
+    }
+  }
+}
+
+$industries-dark-bg: #121212 !default;
+$industries-light-bg: #f4f3ef !default;
+$industries-yellow: #f4b01c !default;
+$industries-gold-dark: #b8860b !default;
+
+// ==========================================
+// Industries Page Hero Banner
+// ==========================================
+.hero-jcb-banner.industries-page-hero {
+  background-color: $industries-dark-bg;
+  min-height: 440px;
+  padding: 2.75rem 0 3.25rem;
+  border-bottom: none;
+
+  @include media-up(sm) {
+    min-height: 480px;
+    padding: 3.25rem 0 3.75rem;
+  }
+
+  @include media-up(md) {
+    min-height: 520px;
+    padding: 3.75rem 0 4.25rem;
+  }
+
+  @include media-up(lg) {
+    min-height: 560px;
+    max-height: 640px;
+    padding: 4.25rem 0 4.75rem;
+  }
+
+  @include media-up(xl) {
+    min-height: 600px;
+    max-height: 680px;
+    padding: 4.75rem 0 5.25rem;
+  }
+
+  .hero-video-bg {
+    background: $industries-dark-bg url("../images/industries-banner.jpg") right center / cover no-repeat;
+
+    .hero-bg-video {
+      object-position: 75% center;
+
+      @include media-up(lg) {
+        object-position: right center;
+      }
+    }
+
+    .hero-video-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(18, 18, 18, 0.88) 0%,
+        rgba(18, 18, 18, 0.78) 60%,
+        rgba(18, 18, 18, 0.92) 100%
+      );
+
+      @include media-up(lg) {
+        background: linear-gradient(
+          90deg,
+          rgba(18, 18, 18, 0.95) 0%,
+          rgba(18, 18, 18, 0.75) 36%,
+          rgba(18, 18, 18, 0.14) 60%,
+          rgba(18, 18, 18, 0.04) 100%
+        );
+      }
+    }
+  }
+
+  .page-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #8c8c8c;
+    margin-bottom: 1.35rem;
+    flex-wrap: wrap;
+
+    @include media-up(lg) {
+      margin-bottom: 2rem;
+    }
+
+    a {
+      color: #a3a3a3;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $industries-yellow;
+      }
+    }
+
+    .current {
+      color: $industries-yellow;
+      font-weight: 600;
+    }
+  }
+
+  .page-eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-yellow;
+    margin-bottom: 0.7rem;
+  }
+
+  h1, .h1 {
+    font-size: 2.15rem;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+
+    @include media-up(sm) {
+      font-size: 2.65rem;
+    }
+
+    @include media-up(md) {
+      font-size: 3.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    @include media-up(lg) {
+      font-size: 3.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 4.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @include media-up(xxl) {
+      font-size: 4.5rem;
+    }
+  }
+
+  .hero-description {
+    color: #b8b8b8;
+    max-width: 540px;
+    margin-bottom: 1.65rem;
+
+    @include media-up(lg) {
+      margin-bottom: 2rem;
+    }
+  }
+
+  .hero-cta-group {
+    .btn-jcb-outline {
+      background-color: rgba(18, 18, 18, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+  }
+}
+
+// ==========================================
+// Yellow Industries Highlights Strip
+// ==========================================
+.industries-highlights-strip {
+  background-color: $industries-yellow;
+  color: #111111;
+  width: 100%;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+  @include media-up(md) {
+    padding: 1rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 1.1rem 0;
+  }
+
+  .highlights-track {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1.5rem;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include media-up(md) {
+      justify-content: center;
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: 1rem 2rem;
+    }
+
+    @include media-up(lg) {
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+
+  .highlight-item {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #111111;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    @include media-up(md) {
+      font-size: 0.8125rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 0.875rem;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+// ==========================================
+// 01 — Sectors: Choose Your Worksite
+// ==========================================
+.industries-detail-section {
+  background-color: $industries-light-bg;
+  padding: 3.25rem 0 3.75rem;
+  border-bottom: 1px solid #e6e4de;
+
+  @include media-up(md) {
+    padding: 4.25rem 0 4.75rem;
+  }
+
+  @include media-up(xl) {
+    padding: 4.75rem 0 5.5rem;
+  }
+
+  .section-header-bar {
+    margin-bottom: 1.75rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: $industries-gold-dark;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-heading {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #111111;
+      margin: 0;
+
+      @include media-up(sm) {
+        font-size: 2.15rem;
+      }
+
+      @include media-up(md) {
+        font-size: 2.5rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 2.75rem;
+      }
+    }
+  }
+
+  .worksite-sectors-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+
+    @include media-up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    @include media-up(xl) {
+      gap: 1.5rem;
+    }
+  }
+
+  .worksite-sector-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: #141414;
+    aspect-ratio: 4 / 3.45;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-decoration: none;
+    scroll-margin-top: 96px;
+
+    .sector-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.45s ease;
+      z-index: 0;
+    }
+
+    .sector-card-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 12, 12, 0.06) 0%,
+        rgba(12, 12, 12, 0.36) 38%,
+        rgba(10, 10, 10, 0.88) 68%,
+        rgba(8, 8, 8, 0.98) 100%
+      );
+      transition: background 0.25s ease;
+    }
+
+    &.sector-card--blank {
+      background: linear-gradient(180deg, #1b1b1b 0%, #111111 55%, #070707 100%);
+    }
+
+    .sector-card-content {
+      position: relative;
+      z-index: 2;
+      padding: 1.35rem 1.35rem 1.25rem;
+
+      @include media-up(md) {
+        padding: 1.5rem 1.5rem 1.4rem;
+      }
+
+      @include media-up(xl) {
+        padding: 1.75rem 1.65rem 1.55rem;
+      }
+    }
+
+    .sector-num {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: $industries-yellow;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .sector-title {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+
+      @include media-up(md) {
+        font-size: 1.25rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 1.35rem;
+      }
+    }
+
+    .sector-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #b5b5b5;
+      margin-bottom: 0.95rem;
+      max-width: 96%;
+
+      @include media-up(xl) {
+        font-size: 0.8125rem;
+      }
+    }
+
+    .sector-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: $industries-yellow;
+      transition: color 0.15s ease;
+
+      .arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+    }
+
+    &:hover {
+      .sector-card-bg {
+        transform: scale(1.04);
+      }
+
+      .sector-cta-link {
+        color: #ffffff;
+
+        .arrow {
+          transform: translateX(4px);
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// 02 — One Supplier: Qatar Industry Intro
+// ==========================================
+.one-supplier-section {
+  background-color: #ffffff;
+  padding: 3.25rem 0;
+  border-bottom: 1px solid #eceae4;
+
+  @include media-up(md) {
+    padding: 4.25rem 0;
+  }
+
+  @include media-up(xl) {
+    padding: 5rem 0;
+  }
+
+  .supplier-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-gold-dark;
+    margin-bottom: 0.6rem;
+  }
+
+  .supplier-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+    max-width: 400px;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.35rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.6rem;
+    }
+  }
+
+  .supplier-copy {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: #4f4f4f;
+    max-width: 650px;
+
+    @include media-up(lg) {
+      margin-left: auto;
+      padding-top: 1.15rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 0.9375rem;
+    }
+
+    p {
+      margin-bottom: 1.15rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 03 — FAQ: Common Questions
+// ==========================================
+.industries-faq-section {
+  background-color: $industries-light-bg;
+  padding: 3.25rem 0 3.75rem;
+  border-bottom: 1px solid #e6e4de;
+
+  @include media-up(md) {
+    padding: 4.25rem 0 4.75rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5rem 0 5.5rem;
+  }
+
+  .faq-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-gold-dark;
+    margin-bottom: 0.6rem;
+  }
+
+  .faq-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.35rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.6rem;
+    }
+  }
+
+  .faq-side-note {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.84375rem;
+    line-height: 1.6;
+    color: #5a5a5a;
+    margin-top: 1rem;
+    margin-bottom: 0;
+
+    a {
+      color: #111111;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $industries-gold-dark;
+      }
+    }
+  }
+
+  .industries-faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .accordion-item {
+      background-color: #ffffff;
+      border: 1px solid #e6e4de;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .accordion-button {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 1.15rem 1.35rem;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+
+      @include media-up(md) {
+        font-size: 0.95rem;
+        padding: 1.25rem 1.5rem;
+      }
+
+      &::after {
+        content: "\2212";
+        background-image: none;
+        width: auto;
+        height: auto;
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1;
+        color: $industries-gold-dark;
+        transform: none;
+        flex-shrink: 0;
+      }
+
+      &.collapsed::after {
+        content: "+";
+      }
+
+      &:not(.collapsed) {
+        background-color: #ffffff;
+        color: #111111;
+        box-shadow: none;
+      }
+
+      &:focus {
+        box-shadow: none;
+        border-color: transparent;
+      }
+    }
+
+    .accordion-body {
+      padding: 0 1.35rem 1.25rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: #666666;
+
+      @include media-up(md) {
+        padding: 0 1.5rem 1.35rem;
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 01 — Overview Section
+// ==========================================
+.industry-overview-section {
+  background-color: #f4f3ef;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #e6e4de;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 5.75rem;
+  }
+
+  .overview-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-gold-dark;
+    margin-bottom: 0.6rem;
+  }
+
+  .overview-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin-bottom: 1.35rem;
+    max-width: 580px;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+      margin-bottom: 1.65rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .overview-copy {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: #4f4f4f;
+    max-width: 600px;
+
+    @include media-up(xl) {
+      font-size: 0.9375rem;
+    }
+
+    p {
+      margin-bottom: 1.15rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .industry-summary-card {
+    background-color: #141414;
+    color: #ffffff;
+    border-top: 3px solid $industries-yellow;
+    border-radius: 2px;
+    padding: 1.5rem 1.5rem 1.25rem;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+
+    @include media-up(md) {
+      padding: 1.75rem 1.85rem 1.5rem;
+    }
+
+    @include media-up(xl) {
+      padding: 2rem 2.15rem 1.65rem;
+    }
+
+    .summary-row {
+      padding: 0.95rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+
+      &:first-child {
+        padding-top: 0.25rem;
+      }
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0.25rem;
+      }
+    }
+
+    .summary-label {
+      display: block;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: $industries-yellow;
+      margin-bottom: 0.3rem;
+    }
+
+    .summary-value {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #d8d8d8;
+      margin: 0;
+
+      @include media-up(xl) {
+        font-size: 0.9375rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 02 — On Site Challenges
+// ==========================================
+.site-challenges-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0 4rem;
+  border-bottom: 1px solid #eceae4;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 5.75rem;
+  }
+
+  .challenges-header {
+    margin-bottom: 2.25rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.75rem;
+    }
+  }
+
+  .challenges-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-gold-dark;
+    margin-bottom: 0.45rem;
+  }
+
+  .challenges-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+
+    @include media-up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 1.5rem;
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+    }
+
+    @include media-up(xl) {
+      gap: 2rem;
+    }
+  }
+
+  .challenge-item {
+    border-top: 2px solid $industries-yellow;
+    padding-top: 1.25rem;
+
+    .challenge-num {
+      display: block;
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: $industries-gold-dark;
+      margin-bottom: 0.65rem;
+    }
+
+    .challenge-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #111111;
+      margin-bottom: 0.6rem;
+
+      @include media-up(xl) {
+        font-size: 1.05rem;
+      }
+    }
+
+    .challenge-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      color: #666666;
+      margin: 0;
+
+      @include media-up(xl) {
+        font-size: 0.84375rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 03 — Recommended Kit
+// ==========================================
+.recommended-kit-section {
+  background-color: #f4f3ef;
+  padding: 3.5rem 0 4.25rem;
+  border-bottom: 1px solid #e6e4de;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5.25rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 6rem;
+  }
+
+  .kit-header {
+    margin-bottom: 2rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .kit-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-gold-dark;
+    margin-bottom: 0.45rem;
+  }
+
+  .kit-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .browse-catalogue-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.84375rem;
+    font-weight: 700;
+    color: #111111;
+    text-decoration: none;
+    border-bottom: 1.5px solid #111111;
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      color: $industries-gold-dark;
+      border-color: $industries-gold-dark;
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 04 — Applications Table
+// ==========================================
+.applications-matrix-section {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 3.5rem 0 4.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5.25rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 6rem;
+  }
+
+  .applications-header {
+    margin-bottom: 2rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .applications-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-yellow;
+    margin-bottom: 0.45rem;
+  }
+
+  .applications-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .applications-table-wrap {
+    background-color: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 2px;
+    overflow-x: auto;
+  }
+
+  .applications-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+
+    thead th {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: $industries-yellow;
+      padding: 1.05rem 1.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+
+      @include media-up(lg) {
+        padding: 1.15rem 1.75rem;
+      }
+    }
+
+    tbody tr {
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.025);
+      }
+
+      &:not(:last-child) td {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    tbody td {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.84375rem;
+      line-height: 1.55;
+      color: #a8a8a8;
+      padding: 1.05rem 1.35rem;
+      vertical-align: middle;
+
+      @include media-up(lg) {
+        padding: 1.15rem 1.75rem;
+        font-size: 0.875rem;
+      }
+
+      &.cell-task {
+        font-weight: 700;
+        color: #ffffff;
+        width: 30%;
+      }
+
+      &.cell-equipment {
+        width: 32%;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 05 — Selection Guide
+// ==========================================
+.selection-guide-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0 4.25rem;
+  border-bottom: 1px solid #eceae4;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5.25rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 6rem;
+  }
+
+  .guide-visual-col {
+    margin-bottom: 1.5rem;
+
+    @include media-up(lg) {
+      margin-bottom: 0;
+    }
+  }
+
+  .guide-visual-wrap {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+
+    @include media-up(lg) {
+      max-width: 100%;
+      margin: 0;
+    }
+  }
+
+  .guide-visual-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: #141414;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+  }
+
+  .guide-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: $industries-yellow;
+    color: #000000;
+    padding: 1rem 1.15rem;
+    width: 78%;
+    max-width: 260px;
+    z-index: 2;
+
+    @include media-up(sm) {
+      padding: 1.25rem 1.4rem;
+      width: 62%;
+      max-width: 270px;
+    }
+
+    @include media-up(xl) {
+      padding: 1.4rem 1.6rem;
+      max-width: 290px;
+    }
+
+    .badge-title {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 0.45rem;
+
+      @include media-up(sm) {
+        font-size: 1.125rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 1.25rem;
+      }
+    }
+
+    .badge-sub {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: #222222;
+      margin: 0;
+
+      @include media-up(md) {
+        font-size: 0.8125rem;
+      }
+    }
+  }
+
+  .guide-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-gold-dark;
+    margin-bottom: 0.45rem;
+  }
+
+  .guide-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin-bottom: 1.5rem;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+      margin-bottom: 1.85rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .selection-guide-list {
+    border-top: 1px solid #e7e5df;
+  }
+
+  .guide-point-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #e7e5df;
+
+    @include media-up(md) {
+      padding: 1.45rem 0;
+    }
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .guide-point-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 0.45rem;
+
+      @include media-up(md) {
+        font-size: 1rem;
+      }
+    }
+
+    .guide-point-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.84375rem;
+      line-height: 1.65;
+      color: #5c5c5c;
+      margin: 0;
+
+      @include media-up(xl) {
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 07 — Other Sectors We Supply
+// ==========================================
+.other-sectors-section {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 3.5rem 0 4.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5.25rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 6rem;
+  }
+
+  .other-sectors-header {
+    margin-bottom: 2rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .other-sectors-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-yellow;
+    margin-bottom: 0.45rem;
+  }
+
+  .other-sectors-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .other-sectors-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: #141414;
+    border-radius: 2px;
+    overflow: hidden;
+
+    @include media-up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .other-sector-card {
+    padding: 1.65rem 1.4rem 1.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    position: relative;
+    transition: background-color 0.2s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include media-up(sm) {
+      &:nth-child(odd) {
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      &:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @include media-up(lg) {
+      padding: 2rem 1.65rem 2.25rem;
+      border-bottom: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.09);
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    @include media-up(xl) {
+      padding: 2.25rem 1.85rem 2.4rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    &:hover {
+      background-color: #191919;
+
+      &::before {
+        background-color: $industries-yellow;
+      }
+
+      .other-sector-link {
+        color: #ffffff;
+
+        .arrow {
+          transform: translateX(4px);
+        }
+      }
+    }
+
+    .other-sector-num {
+      display: block;
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: $industries-yellow;
+      margin-bottom: 0.75rem;
+    }
+
+    .other-sector-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+
+      @include media-up(xl) {
+        font-size: 1.125rem;
+      }
+    }
+
+    .other-sector-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.8125rem;
+      line-height: 1.58;
+      color: #8c8c8c;
+      margin-bottom: 1.35rem;
+    }
+
+    .other-sector-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: $industries-yellow;
+      transition: color 0.15s ease;
+
+      .arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 05 — Selection Guide
+// ==========================================
+.selection-guide-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0 4.25rem;
+  border-bottom: 1px solid #eceae4;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5.25rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 6rem;
+  }
+
+  .guide-visual-col {
+    margin-bottom: 1.5rem;
+
+    @include media-up(lg) {
+      margin-bottom: 0;
+    }
+  }
+
+  .guide-visual-wrap {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+
+    @include media-up(lg) {
+      max-width: 100%;
+      margin: 0;
+    }
+  }
+
+  .guide-visual-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: #141414;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+  }
+
+  .guide-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: $industries-yellow;
+    color: #000000;
+    padding: 1rem 1.15rem;
+    width: 78%;
+    max-width: 260px;
+    z-index: 2;
+
+    @include media-up(sm) {
+      padding: 1.25rem 1.4rem;
+      width: 62%;
+      max-width: 270px;
+    }
+
+    @include media-up(xl) {
+      padding: 1.4rem 1.6rem;
+      max-width: 290px;
+    }
+
+    .badge-title {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 0.45rem;
+
+      @include media-up(sm) {
+        font-size: 1.125rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 1.25rem;
+      }
+    }
+
+    .badge-sub {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: #222222;
+      margin: 0;
+
+      @include media-up(md) {
+        font-size: 0.8125rem;
+      }
+    }
+  }
+
+  .guide-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-gold-dark;
+    margin-bottom: 0.45rem;
+  }
+
+  .guide-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin-bottom: 1.5rem;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+      margin-bottom: 1.85rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .selection-guide-list {
+    border-top: 1px solid #e7e5df;
+  }
+
+  .guide-point-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #e7e5df;
+
+    @include media-up(md) {
+      padding: 1.45rem 0;
+    }
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .guide-point-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 0.45rem;
+
+      @include media-up(md) {
+        font-size: 1rem;
+      }
+    }
+
+    .guide-point-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.84375rem;
+      line-height: 1.65;
+      color: #5c5c5c;
+      margin: 0;
+
+      @include media-up(xl) {
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 07 — Other Sectors We Supply
+// ==========================================
+.other-sectors-section {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 3.5rem 0 4.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5.25rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 6rem;
+  }
+
+  .other-sectors-header {
+    margin-bottom: 2rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .other-sectors-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-yellow;
+    margin-bottom: 0.45rem;
+  }
+
+  .other-sectors-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .other-sectors-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: #141414;
+    border-radius: 2px;
+    overflow: hidden;
+
+    @include media-up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .other-sector-card {
+    padding: 1.65rem 1.4rem 1.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    position: relative;
+    transition: background-color 0.2s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include media-up(sm) {
+      &:nth-child(odd) {
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      &:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @include media-up(lg) {
+      padding: 2rem 1.65rem 2.25rem;
+      border-bottom: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.09);
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    @include media-up(xl) {
+      padding: 2.25rem 1.85rem 2.4rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    &:hover {
+      background-color: #191919;
+
+      &::before {
+        background-color: $industries-yellow;
+      }
+
+      .other-sector-link {
+        color: #ffffff;
+
+        .arrow {
+          transform: translateX(4px);
+        }
+      }
+    }
+
+    .other-sector-num {
+      display: block;
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: $industries-yellow;
+      margin-bottom: 0.75rem;
+    }
+
+    .other-sector-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+
+      @include media-up(xl) {
+        font-size: 1.125rem;
+      }
+    }
+
+    .other-sector-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.8125rem;
+      line-height: 1.58;
+      color: #8c8c8c;
+      margin-bottom: 1.35rem;
+    }
+
+    .other-sector-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: $industries-yellow;
+      transition: color 0.15s ease;
+
+      .arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 05 — Selection Guide
+// ==========================================
+.selection-guide-section {
+  background-color: #ffffff;
+  padding: 3.5rem 0 4.25rem;
+  border-bottom: 1px solid #eceae4;
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5.25rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 6rem;
+  }
+
+  .guide-visual-col {
+    margin-bottom: 1.5rem;
+
+    @include media-up(lg) {
+      margin-bottom: 0;
+    }
+  }
+
+  .guide-visual-wrap {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+
+    @include media-up(lg) {
+      max-width: 100%;
+      margin: 0;
+    }
+  }
+
+  .guide-visual-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: #141414;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+  }
+
+  .guide-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: $industries-yellow;
+    color: #000000;
+    padding: 1rem 1.15rem;
+    width: 78%;
+    max-width: 260px;
+    z-index: 2;
+
+    @include media-up(sm) {
+      padding: 1.25rem 1.4rem;
+      width: 62%;
+      max-width: 270px;
+    }
+
+    @include media-up(xl) {
+      padding: 1.4rem 1.6rem;
+      max-width: 290px;
+    }
+
+    .badge-title {
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 0.45rem;
+
+      @include media-up(sm) {
+        font-size: 1.125rem;
+      }
+
+      @include media-up(xl) {
+        font-size: 1.25rem;
+      }
+    }
+
+    .badge-sub {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: #222222;
+      margin: 0;
+
+      @include media-up(md) {
+        font-size: 0.8125rem;
+      }
+    }
+  }
+
+  .guide-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-gold-dark;
+    margin-bottom: 0.45rem;
+  }
+
+  .guide-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #111111;
+    margin-bottom: 1.5rem;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+      margin-bottom: 1.85rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .selection-guide-list {
+    border-top: 1px solid #e7e5df;
+  }
+
+  .guide-point-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #e7e5df;
+
+    @include media-up(md) {
+      padding: 1.45rem 0;
+    }
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .guide-point-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 0.45rem;
+
+      @include media-up(md) {
+        font-size: 1rem;
+      }
+    }
+
+    .guide-point-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.84375rem;
+      line-height: 1.65;
+      color: #5c5c5c;
+      margin: 0;
+
+      @include media-up(xl) {
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Industry Sub-Page: 07 — Other Sectors We Supply
+// ==========================================
+.other-sectors-section {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 3.5rem 0 4.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  @include media-up(md) {
+    padding: 4.5rem 0 5.25rem;
+  }
+
+  @include media-up(xl) {
+    padding: 5.25rem 0 6rem;
+  }
+
+  .other-sectors-header {
+    margin-bottom: 2rem;
+
+    @include media-up(md) {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .other-sectors-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: $industries-yellow;
+    margin-bottom: 0.45rem;
+  }
+
+  .other-sectors-heading {
+    font-family: "Oswald", "Poppins", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+
+    @include media-up(sm) {
+      font-size: 2.15rem;
+    }
+
+    @include media-up(md) {
+      font-size: 2.45rem;
+    }
+
+    @include media-up(xl) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .other-sectors-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: #141414;
+    border-radius: 2px;
+    overflow: hidden;
+
+    @include media-up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .other-sector-card {
+    padding: 1.65rem 1.4rem 1.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    position: relative;
+    transition: background-color 0.2s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include media-up(sm) {
+      &:nth-child(odd) {
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      &:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @include media-up(lg) {
+      padding: 2rem 1.65rem 2.25rem;
+      border-bottom: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.09);
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    @include media-up(xl) {
+      padding: 2.25rem 1.85rem 2.4rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    &:hover {
+      background-color: #191919;
+
+      &::before {
+        background-color: $industries-yellow;
+      }
+
+      .other-sector-link {
+        color: #ffffff;
+
+        .arrow {
+          transform: translateX(4px);
+        }
+      }
+    }
+
+    .other-sector-num {
+      display: block;
+      font-family: "Oswald", "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: $industries-yellow;
+      margin-bottom: 0.75rem;
+    }
+
+    .other-sector-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+
+      @include media-up(xl) {
+        font-size: 1.125rem;
+      }
+    }
+
+    .other-sector-desc {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.8125rem;
+      line-height: 1.58;
+      color: #8c8c8c;
+      margin-bottom: 1.35rem;
+    }
+
+    .other-sector-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: $industries-yellow;
+      transition: color 0.15s ease;
+
+      .arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+    }
+  }
+}

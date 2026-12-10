@@ -229,11 +229,83 @@
                                     </div>
                                 </div>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#industries">Industries</a>
+                            <li class="nav-item dropdown has-megamenu">
+                                <a class="nav-link dropdown-toggle" href="industries.html" id="industriesMegamenuDropdown"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Industries
+                                </a>
+                                <div class="dropdown-menu megamenu" aria-labelledby="industriesMegamenuDropdown">
+                                    <div class="container">
+                                        <div class="row g-4">
+                                            <!-- Column 1: Key Gulf Sectors -->
+                                            <div class="col-12 col-md-6 col-lg-4">
+                                                <div class="megamenu-category-title">
+                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M2 20h20"></path>
+                                                        <path d="M5 20V8l7-4 7 4v12"></path>
+                                                        <path d="M9 20v-4h6v4"></path>
+                                                    </svg>
+                                                    <span>Key Gulf Sectors</span>
+                                                </div>
+                                                <ul class="megamenu-list">
+                                                    <li><a href="industry-detail.html?sector=oil-gas" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Oil &amp; Gas / Offshore</span></a></li>
+                                                    <li><a href="industry-detail.html?sector=construction" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Construction &amp; Infrastructure</span></a></li>
+                                                    <li><a href="industry-detail.html?sector=ports-shipping" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Ports, Shipping &amp; Logistics</span></a></li>
+                                                    <li><a href="industry-detail.html?sector=manufacturing" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Manufacturing &amp; Engineering</span></a></li>
+                                                    <li><a href="industry-detail.html?sector=utilities" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Utilities &amp; Confined Space</span></a></li>
+                                                </ul>
+                                            </div>
+
+                                            <!-- Column 2: By Lift Application -->
+                                            <div class="col-12 col-md-6 col-lg-4">
+                                                <div class="megamenu-category-title">
+                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                                    </svg>
+                                                    <span>By Lift Application</span>
+                                                </div>
+                                                <ul class="megamenu-list">
+                                                    <li><a href="products.html?category=hoisting" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Plant Shutdowns &amp; Turnarounds</span></a></li>
+                                                    <li><a href="products.html?category=clamps" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Structural Steel Erection</span></a></li>
+                                                    <li><a href="products.html?category=slings" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Port Cargo &amp; Coil Handling</span></a></li>
+                                                    <li><a href="products.html?category=hoisting" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Workshop &amp; Fabrication Bays</span></a></li>
+                                                    <li><a href="products.html?category=chain-fittings" class="megamenu-item-link"><span class="item-bullet">▸</span><span>Tower, Substation &amp; Shaft Pulling</span></a></li>
+                                                </ul>
+                                            </div>
+
+                                            <!-- Column 3: Featured Industries Overview -->
+                                            <div class="col-12 col-lg-4">
+                                                <div class="megamenu-featured-card">
+                                                    <div>
+                                                        <span class="featured-label">BUILT FOR THE GULF</span>
+                                                        <h6 class="featured-title">Lifting Equipment by Worksite</h6>
+                                                        <p class="featured-desc">Tell us your sector, load capacity, and HSE requirements. Every unit is proof-load tested with traceable certification.</p>
+                                                    </div>
+                                                    <a href="industries.html" class="btn-featured-link">
+                                                        <span>Explore All Industries</span>
+                                                        <span aria-hidden="true">&rarr;</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Bottom Info Strip -->
+                                        <div class="megamenu-bottom-strip">
+                                            <div class="strip-left">
+                                                <span>Working in a specialised industrial sector or hazardous zone?</span>
+                                                <a href="request-a-quote.html">Talk to an Equipment Engineer &rarr;</a>
+                                            </div>
+                                            <div class="strip-right">
+                                                <a href="industries.html">All Sectors</a>
+                                                <a href="industries.html#industriesFaqHeading">Industries FAQ</a>
+                                                <a href="request-a-quote.html">Request a Quote</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Become a Distributor</a>
+                                <a class="nav-link" href="become-a-distributor.html">Become a Distributor</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="request-a-quote.html">Contact</a>
@@ -716,7 +788,7 @@
             <!-- Connected 5-Column Industries Grid -->
             <div class="industries-grid">
                 <!-- Col 1: Oil & Gas / Offshore -->
-                <a href="#oil-gas" class="industry-card">
+                <a href="industry-detail.html?sector=oil-gas" class="industry-card">
                     <span class="industry-num">01</span>
                     <h3 class="industry-title">Oil &amp; Gas /<br>Offshore</h3>
                     <p class="industry-desc">Rated hoisting and rigging for plant shutdowns, rigs and marine lifts.</p>
@@ -727,7 +799,7 @@
                 </a>
 
                 <!-- Col 2: Construction & Infrastructure -->
-                <a href="#construction" class="industry-card">
+                <a href="industry-detail.html?sector=construction" class="industry-card">
                     <span class="industry-num">02</span>
                     <h3 class="industry-title">Construction &amp;<br>Infrastructure</h3>
                     <p class="industry-desc">Lever hoists, beam clamps and slings for steel erection and site lifting.
@@ -739,7 +811,7 @@
                 </a>
 
                 <!-- Col 3: Ports, Shipping & Logistics -->
-                <a href="#ports-shipping" class="industry-card">
+                <a href="industry-detail.html?sector=ports-shipping" class="industry-card">
                     <span class="industry-num">03</span>
                     <h3 class="industry-title">Ports, Shipping &amp;<br>Logistics</h3>
                     <p class="industry-desc">Slings, hooks and pulling equipment for cargo handling and warehousing.</p>
@@ -750,7 +822,7 @@
                 </a>
 
                 <!-- Col 4: Manufacturing & Engineering -->
-                <a href="#manufacturing" class="industry-card">
+                <a href="industry-detail.html?sector=manufacturing" class="industry-card">
                     <span class="industry-num">04</span>
                     <h3 class="industry-title">Manufacturing &amp;<br>Engineering</h3>
                     <p class="industry-desc">Electric hoists, trolleys and plate clamps for workshops and fabrication.
@@ -762,7 +834,7 @@
                 </a>
 
                 <!-- Col 5: Utilities & Confined Space -->
-                <a href="#utilities" class="industry-card">
+                <a href="industry-detail.html?sector=utilities" class="industry-card">
                     <span class="industry-num">05</span>
                     <h3 class="industry-title">Utilities &amp; Confined<br>Space</h3>
                     <p class="industry-desc">Work-at-height and rescue equipment for telecom, power and water.</p>
@@ -1144,13 +1216,20 @@
         }
 
         // Megamenu Smooth Hover with Cursor Grace Period
-        const megamenuItem = document.querySelector('.has-megamenu');
-        if (megamenuItem) {
+        const megamenuItems = document.querySelectorAll('.has-megamenu');
+        megamenuItems.forEach((megamenuItem) => {
             let megaTimeout;
             const megamenuDropdown = megamenuItem.querySelector('.megamenu');
 
             const openMega = () => {
                 clearTimeout(megaTimeout);
+                megamenuItems.forEach((other) => {
+                    if (other !== megamenuItem) {
+                        other.classList.remove('show');
+                        const otherMenu = other.querySelector('.megamenu');
+                        if (otherMenu) otherMenu.classList.remove('show');
+                    }
+                });
                 megamenuItem.classList.add('show');
                 if (megamenuDropdown) megamenuDropdown.classList.add('show');
             };
@@ -1159,12 +1238,12 @@
                 megaTimeout = setTimeout(() => {
                     megamenuItem.classList.remove('show');
                     if (megamenuDropdown) megamenuDropdown.classList.remove('show');
-                }, 250); // 250ms buffer prevents accidental closing when cursor transitions
+                }, 250);
             };
 
             megamenuItem.addEventListener('mouseenter', openMega);
             megamenuItem.addEventListener('mouseleave', closeMega);
-        }
+        });
 
         // Measure exact header height
         function updateHeaderHeight() {
